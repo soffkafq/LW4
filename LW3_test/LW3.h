@@ -136,7 +136,8 @@ namespace LW23App {
 			   this->TopicText->Name = L"TopicText";
 			   this->TopicText->TabIndex = 1;
 			   this->TopicText->Text = L"Ответьте на вопросы об обработке больших данных, облачных сервисах "
-				   L"и машинном обучении. В конце можно разобрать ошибки и сохранить результаты.";
+				   L"и машинном обучении. На весь тест отводится 15 минут. "
+				   L"В конце можно разобрать ошибки и сохранить результаты.";
 			   //
 			   // ButtonsContainer
 			   //
@@ -208,5 +209,9 @@ namespace LW23App {
 
 	private: System::Void StartTestButton_Click(System::Object^ sender, System::EventArgs^ e);
 	private: bool ShowQuestion(Form^ question, int number);
+	private: Form^ ActiveQuestion;
+	private: Label^ TimeLabel;
+	private: void UpdateTimeLabel(int remaining);
+	private: System::Void QuestionTimer_Tick(System::Object^ sender, System::EventArgs^ e);
 	};
 }

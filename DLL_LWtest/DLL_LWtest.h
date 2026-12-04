@@ -9,6 +9,9 @@ namespace LW3_DLL {
 	{
 	private:
 		literal int QuestionCount = 9;
+		literal int TimeLimitSeconds = 15 * 60;
+		static System::Diagnostics::Stopwatch^ testClock = gcnew System::Diagnostics::Stopwatch();
+		static Form^ testMessage = nullptr;
 		static initonly String^ ColdPath =
 			L"Долгосрочное хранение данных, оптимизированное по размеру и стоимости";
 		static initonly String^ HotPath =
@@ -21,17 +24,23 @@ namespace LW3_DLL {
 
 		static bool SaveAnswer(int index, String^ answer, bool correct);
 		static String^ GetAnswerStatus(int index);
+		static void ShowTestMessage(String^ text, String^ title);
 
 	public:
 
 		static void ResetTest();
 		static int GetCorrectCount();
+		static int GetAnsweredCount();
+		static bool HasAnswer(int index);
+		static int GetRemainingSeconds();
+		static void DismissTestMessage();
 		static int GetQuestionScore(int index);
 		static int GetQuestionCount();
 		static int GetPercent();
 		static int GetGrade();
 		static void OutputResults(DataGridView^ grid);
 		static void SaveResults(String^ path);
+		static void SaveResultsCsv(String^ path);
 
 		static void LoadVopros4(ListBox^ box);
 		static void LoadVopros6(ComboBox^ box);

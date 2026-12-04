@@ -5,6 +5,7 @@
 using namespace System;
 using namespace System::Windows::Forms;
 using namespace System::Collections::Generic;
+using namespace System::Drawing;
 using namespace System::IO;
 using namespace System::Text;
 
@@ -13,10 +14,75 @@ void TestHandler::ResetTest() {
     n = 0;
     Array::Clear(mas, 0, QuestionCount);
     Array::Clear(answers, 0, QuestionCount);
+    testClock->Restart();
 }
 
 int TestHandler::GetCorrectCount() {
     return n;
+}
+
+int TestHandler::GetAnsweredCount() {
+    int count = 0;
+    for (int i = 0; i < QuestionCount; i++) {
+        if (HasAnswer(i))
+            count++;
+    }
+    return count;
+}
+
+bool TestHandler::HasAnswer(int index) {
+    return index >= 0 && index < QuestionCount && answers[index] != nullptr;
+}
+
+int TestHandler::GetRemainingSeconds() {
+    double remaining = TimeLimitSeconds - testClock->Elapsed.TotalSeconds;
+    return remaining > 0 ? Convert::ToInt32(Math::Ceiling(remaining)) : 0;
+}
+
+void TestHandler::DismissTestMessage() {
+    if (testMessage != nullptr)
+        testMessage->DialogResult = DialogResult::Cancel;
+}
+
+// Это окно закрывается вместе с вопросом, если время теста истекло.
+void TestHandler::ShowTestMessage(String^ text, String^ title) {
+    if (GetRemainingSeconds() == 0)
+        return;
+
+    Form^ message = gcnew Form();
+    testMessage = message;
+    try {
+        message->Text = title;
+        message->StartPosition = FormStartPosition::CenterParent;
+        message->FormBorderStyle = FormBorderStyle::FixedDialog;
+        message->MaximizeBox = false;
+        message->MinimizeBox = false;
+        message->ShowInTaskbar = false;
+        message->AutoScaleDimensions = SizeF(96, 96);
+        message->AutoScaleMode = AutoScaleMode::Dpi;
+        message->ClientSize = Size(390, 130);
+        message->BackColor = Color::FromArgb(255, 239, 247);
+        message->ForeColor = Color::FromArgb(60, 30, 50);
+
+        Label^ label = gcnew Label();
+        label->Text = text;
+        label->Font = gcnew Font(L"Segoe UI", 11.5F);
+        label->Bounds = Rectangle(20, 16, 350, 46);
+
+        Button^ ok = gcnew Button();
+        ok->Text = L"OK";
+        ok->Bounds = Rectangle(145, 76, 100, 34);
+        ok->DialogResult = DialogResult::OK;
+        message->AcceptButton = ok;
+        message->CancelButton = ok;
+        message->Controls->Add(label);
+        message->Controls->Add(ok);
+        message->ShowDialog(Form::ActiveForm);
+    }
+    finally {
+        testMessage = nullptr;
+        delete message;
+    }
 }
 
 int TestHandler::GetQuestionScore(int index) {
@@ -41,23 +107,28 @@ int TestHandler::GetGrade() {
 }
 
 bool TestHandler::SaveAnswer(int index, String^ answer, bool correct) {
+    if (GetRemainingSeconds() == 0)
+        return false;
+
     n -= mas[index];
     mas[index] = correct ? 1 : 0;
     n += mas[index];
     answers[index] = answer;
 
-    MessageBox::Show(
-        correct ? L"Вы ответили правильно!" : L"Вы ответили неправильно!",
-        correct ? L"Правильный ответ" : L"Неправильный ответ",
-        MessageBoxButtons::OK,
-        MessageBoxIcon::Information
-    );
-    return true;
+    String^ text = L"Вы ответили неправильно!";
+    String^ title = L"Неправильный ответ";
+    if (correct) {
+        text = L"Вы ответили правильно!";
+        title = L"Правильный ответ";
+    }
+    ShowTestMessage(text, title);
+    return GetRemainingSeconds() > 0;
 }
 
 String^ TestHandler::GetAnswerStatus(int index) {
-    if (answers[index] == nullptr) return L"Нет ответа";
-    return GetQuestionScore(index) == 1 ? L"Верно" : L"Неверно";
+    if (!HasAnswer(index)) return L"Нет ответа";
+    if (GetQuestionScore(index) == 1) return L"Верно";
+    return L"Неверно";
 }
 
 void TestHandler::OutputResults(DataGridView^ grid) {
@@ -76,6 +147,26 @@ void TestHandler::SaveResults(String^ path) {
     for (int i = 0; i < QuestionCount; i++) {
         report->AppendLine()->AppendFormat(L"Вопрос {0} — {1}", i + 1, GetAnswerStatus(i))->AppendLine();
         report->AppendLine(answers[i]);
+    }
+    File::WriteAllText(path, report->ToString(), gcnew UTF8Encoding(true));
+}
+
+void TestHandler::SaveResultsCsv(String^ path) {
+    StringBuilder^ report = gcnew StringBuilder();
+    report->AppendLine(L"Вопрос,Ваш ответ,Результат,Балл,Выполнение (%),Оценка");
+    int percent = GetPercent();
+    int grade = GetGrade();
+    for (int i = 0; i < QuestionCount; i++) {
+        String^ answer = answers[i];
+        if (answer == nullptr)
+            answer = String::Empty;
+
+        // Кавычки сохраняют запятые и переносы строк внутри ответа.
+        report->Append(i + 1)->Append(L",\"")
+            ->Append(answer->Replace(L"\"", L"\"\""))
+            ->Append(L"\",")->Append(GetAnswerStatus(i))
+            ->Append(L",")->Append(GetQuestionScore(i))
+            ->Append(L",")->Append(percent)->Append(L",")->Append(grade)->AppendLine();
     }
     File::WriteAllText(path, report->ToString(), gcnew UTF8Encoding(true));
 }
@@ -107,11 +198,9 @@ void TestHandler::LoadVopros7(CheckedListBox^ box) {
 // Вопрос 1: TextBox — термин Data mining
 bool TestHandler::Vopros1(TextBox^ tb) {
     if (String::IsNullOrWhiteSpace(tb->Text)) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не ответили на вопрос!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -123,11 +212,9 @@ bool TestHandler::Vopros1(TextBox^ tb) {
 // Вопрос 2: RadioButton — автор и год термина Data mining (верный вариант — rb3)
 bool TestHandler::Vopros2(RadioButton^ rb1, RadioButton^ rb2, RadioButton^ rb3, RadioButton^ rb4) {
     if (!rb1->Checked && !rb2->Checked && !rb3->Checked && !rb4->Checked) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не ответили на вопрос!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -146,11 +233,9 @@ bool TestHandler::Vopros2(RadioButton^ rb1, RadioButton^ rb2, RadioButton^ rb3, 
 // Вопрос 3: CheckBox — признаки больших вычислений (верные — cb1, cb2, cb4)
 bool TestHandler::Vopros3(CheckBox^ cb1, CheckBox^ cb2, CheckBox^ cb3, CheckBox^ cb4) {
     if (!cb1->Checked && !cb2->Checked && !cb3->Checked && !cb4->Checked) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не ответили на вопрос!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -168,11 +253,9 @@ bool TestHandler::Vopros3(CheckBox^ cb1, CheckBox^ cb2, CheckBox^ cb3, CheckBox^
 // Вспомогательный метод для переноса элемента между ListBox (для Вопроса 4)
 bool TestHandler::Peremeshenie(ListBox^ fromBox, ListBox^ toBox) {
     if (fromBox->SelectedIndex == -1) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Выберите элемент!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -189,11 +272,9 @@ bool TestHandler::Vopros4(ListBox^ lbSource, ListBox^ lb1, ListBox^ lb2, ListBox
         (lb1->Items->Count == 0) ||
         (lb2->Items->Count == 0) ||
         (lb3->Items->Count == 0)) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не выполнили задание полностью!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -215,11 +296,9 @@ bool TestHandler::Vopros5(
 ) {
     if ((!rb1->Checked && !rb2->Checked) ||
         (!cb1->Checked && !cb2->Checked && !cb3->Checked && !cb4->Checked)) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не выполнили задание полностью!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -238,11 +317,9 @@ bool TestHandler::Vopros5(
 // Вопрос 6: ComboBox — модель PaaS (индекс 1)
 bool TestHandler::Vopros6(ComboBox^ cb) {
     if (cb->SelectedIndex == -1) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не ответили на вопрос!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -253,11 +330,9 @@ bool TestHandler::Vopros6(ComboBox^ cb) {
 // Вопрос 7: CheckedListBox — верные утверждения (индексы 0, 2, 3)
 bool TestHandler::Vopros7(CheckedListBox^ clb) {
     if (clb->CheckedItems->Count == 0) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не ответили на вопрос!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -277,11 +352,9 @@ bool TestHandler::Vopros7(CheckedListBox^ clb) {
 // Вопрос 8: TrackBar — расстояние между регионами Azure при репликации (480 км)
 bool TestHandler::Vopros8(TrackBar^ tb) {
     if (tb->Value == 0) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не ответили на вопрос!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
@@ -292,11 +365,9 @@ bool TestHandler::Vopros8(TrackBar^ tb) {
 // Вопрос 9: HScrollBar — доля обучающей выборки (80%)
 bool TestHandler::Vopros9(HScrollBar^ sb) {
     if (sb->Value == 0) {
-        MessageBox::Show(
+        ShowTestMessage(
             L"Вы не ответили на вопрос!",
-            L"Ошибка",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
+            L"Ошибка"
         );
         return false;
     }
