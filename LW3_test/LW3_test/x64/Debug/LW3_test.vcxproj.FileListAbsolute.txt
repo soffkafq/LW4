@@ -1,0 +1,6 @@
+C:\Users\SOVOK\source\repos\LW3_test\x64\Debug\DLL_3.dll
+C:\Users\SOVOK\source\repos\LW3_test\x64\Debug\DLL_LWtest.dll
+C:\Users\SOVOK\source\repos\LW3_test\x64\Debug\DLL_3.pdb
+C:\Users\SOVOK\source\repos\LW3_test\x64\Debug\DLL_LWtest.pdb
+C:\Users\SOVOK\source\repos\LW3_test\LW3_test\x64\Debug\LW3_test.vcxproj.AssemblyReference.cache
+C:\Users\SOVOK\source\repos\LW3_test\LW3_test\x64\Debug\LW3_test.vcxproj.Up2Date

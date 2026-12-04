@@ -1,0 +1,487 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q4Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q4Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q2Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q2Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q1Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q1Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\MainMenu.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:MainMenu.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW3.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:LW3.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q3Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q3Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q5Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q5Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q6Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q6Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q7Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q7Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q8Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q8Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q9Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q9Form.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\ResultForm.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:ResultForm.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW1.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:LW1.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW2.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:LW2.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:LW2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:LW1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\MainMenu.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:MainMenu.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW3.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:LW3.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q1Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q1Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\ResultForm.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:ResultForm.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q9Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q9Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q5Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q5Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q4Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q4Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q6Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q6Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q7Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q7Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q8Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q8Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q2Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q2Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q3Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{29C5389F-4947-BB92-6B49-432EA1A99D8C}|LW3_test.vcxproj|solutionrelative:Q3Form.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Q6Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q6Form.h",
+              "RelativeDocumentMoniker": "Q6Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q6Form.h",
+              "RelativeToolTip": "Q6Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:27:33.269Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Q5Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q5Form.h",
+              "RelativeDocumentMoniker": "Q5Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q5Form.h",
+              "RelativeToolTip": "Q5Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:26:56.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Q4Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q4Form.h",
+              "RelativeDocumentMoniker": "Q4Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q4Form.h",
+              "RelativeToolTip": "Q4Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:26:39.3Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Q3Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q3Form.h",
+              "RelativeDocumentMoniker": "Q3Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q3Form.h",
+              "RelativeToolTip": "Q3Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:26:03.856Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Q2Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q2Form.h",
+              "RelativeDocumentMoniker": "Q2Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q2Form.h",
+              "RelativeToolTip": "Q2Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:25:00.37Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Q1Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q1Form.h",
+              "RelativeDocumentMoniker": "Q1Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q1Form.h",
+              "RelativeToolTip": "Q1Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:24:33.822Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainMenu.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\MainMenu.h",
+              "RelativeDocumentMoniker": "MainMenu.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\MainMenu.h",
+              "RelativeToolTip": "MainMenu.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T11:32:50.469Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LW3.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW3.h",
+              "RelativeDocumentMoniker": "LW3.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW3.h",
+              "RelativeToolTip": "LW3.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T13:36:17.479Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Q7Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q7Form.h",
+              "RelativeDocumentMoniker": "Q7Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q7Form.h",
+              "RelativeToolTip": "Q7Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:28:08.86Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Q8Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q8Form.h",
+              "RelativeDocumentMoniker": "Q8Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q8Form.h",
+              "RelativeToolTip": "Q8Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:28:23.476Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Q9Form.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q9Form.h",
+              "RelativeDocumentMoniker": "Q9Form.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q9Form.h",
+              "RelativeToolTip": "Q9Form.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T14:28:39.541Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ResultForm.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\ResultForm.h",
+              "RelativeDocumentMoniker": "ResultForm.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\ResultForm.h",
+              "RelativeToolTip": "ResultForm.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T16:02:49.164Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LW1.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW1.h",
+              "RelativeDocumentMoniker": "LW1.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW1.h",
+              "RelativeToolTip": "LW1.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T11:32:31.715Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "LW2.h",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW2.h",
+              "RelativeDocumentMoniker": "LW2.h",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW2.h",
+              "RelativeToolTip": "LW2.h",
+              "ViewState": "AgIAAKwBAAAAAAAAAAAAALkBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-22T11:32:40.412Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LW2.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW2.cpp",
+              "RelativeDocumentMoniker": "LW2.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW2.cpp",
+              "RelativeToolTip": "LW2.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T11:32:03.973Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "LW1.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW1.cpp",
+              "RelativeDocumentMoniker": "LW1.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW1.cpp",
+              "RelativeToolTip": "LW1.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T11:31:54.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "MainMenu.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\MainMenu.cpp",
+              "RelativeDocumentMoniker": "MainMenu.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\MainMenu.cpp",
+              "RelativeToolTip": "MainMenu.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T11:32:13.505Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LW3.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW3.cpp",
+              "RelativeDocumentMoniker": "LW3.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\LW3.cpp",
+              "RelativeToolTip": "LW3.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T20:14:59.736Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Q1Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q1Form.cpp",
+              "RelativeDocumentMoniker": "Q1Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q1Form.cpp",
+              "RelativeToolTip": "Q1Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:42:37.732Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Q9Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q9Form.cpp",
+              "RelativeDocumentMoniker": "Q9Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q9Form.cpp",
+              "RelativeToolTip": "Q9Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:47:13.182Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ResultForm.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\ResultForm.cpp",
+              "RelativeDocumentMoniker": "ResultForm.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\ResultForm.cpp",
+              "RelativeToolTip": "ResultForm.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T16:03:40.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Q5Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q5Form.cpp",
+              "RelativeDocumentMoniker": "Q5Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q5Form.cpp",
+              "RelativeToolTip": "Q5Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:45:56.366Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Q3Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q3Form.cpp",
+              "RelativeDocumentMoniker": "Q3Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q3Form.cpp",
+              "RelativeToolTip": "Q3Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:44:21.622Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Q4Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q4Form.cpp",
+              "RelativeDocumentMoniker": "Q4Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q4Form.cpp",
+              "RelativeToolTip": "Q4Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:44:45.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Q6Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q6Form.cpp",
+              "RelativeDocumentMoniker": "Q6Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q6Form.cpp",
+              "RelativeToolTip": "Q6Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:46:09.613Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Q7Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q7Form.cpp",
+              "RelativeDocumentMoniker": "Q7Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q7Form.cpp",
+              "RelativeToolTip": "Q7Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:46:37.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Q8Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q8Form.cpp",
+              "RelativeDocumentMoniker": "Q8Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q8Form.cpp",
+              "RelativeToolTip": "Q8Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:46:54.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Q2Form.cpp",
+              "DocumentMoniker": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q2Form.cpp",
+              "RelativeDocumentMoniker": "Q2Form.cpp",
+              "ToolTip": "C:\\Users\\SOVOK\\source\\repos\\LW3_test\\Q2Form.cpp",
+              "RelativeToolTip": "Q2Form.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-22T15:43:46.898Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
