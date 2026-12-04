@@ -25,6 +25,9 @@ namespace LW23App {
 	private:
 		Label^ TitleLabel;
 		Label^ ScoreLabel;
+		RatioBar^ ScoreBar;
+		CheckBox^ ErrorsOnlyCheckBox;
+		Label^ NoErrorsLabel;
 		DataGridView^ ResultsGrid;
 		Button^ SaveButton;
 		Button^ ExitTestButton;
@@ -34,6 +37,9 @@ namespace LW23App {
 		{
 			this->TitleLabel = gcnew Label();
 			this->ScoreLabel = gcnew Label();
+			this->ScoreBar = gcnew RatioBar();
+			this->ErrorsOnlyCheckBox = gcnew CheckBox();
+			this->NoErrorsLabel = gcnew Label();
 			this->ResultsGrid = gcnew DataGridView();
 			this->SaveButton = gcnew Button();
 			this->ExitTestButton = gcnew Button();
@@ -46,15 +52,31 @@ namespace LW23App {
 			this->ScoreLabel->AutoSize = true;
 			this->ScoreLabel->Location = Point(28, 68);
 
-			this->ResultsGrid->Location = Point(28, 106);
-			this->ResultsGrid->Size = Drawing::Size(884, 424);
+			this->ScoreBar->Location = Point(28, 99);
+			this->ScoreBar->Size = Drawing::Size(884, 16);
+			this->ScoreBar->Anchor = AnchorStyles::Top | AnchorStyles::Left | AnchorStyles::Right;
+
+			this->ErrorsOnlyCheckBox->AutoSize = true;
+			this->ErrorsOnlyCheckBox->Location = Point(28, 130);
+			this->ErrorsOnlyCheckBox->Text = L"Только ошибки";
+			this->ErrorsOnlyCheckBox->TabIndex = 0;
+			this->ErrorsOnlyCheckBox->CheckedChanged += gcnew EventHandler(this, &ResultForm::ErrorsOnlyCheckBox_CheckedChanged);
+
+			this->NoErrorsLabel->AutoSize = true;
+			this->NoErrorsLabel->Location = Point(210, 132);
+			this->NoErrorsLabel->Text = L"Ошибок в этой попытке нет.";
+			this->NoErrorsLabel->Visible = false;
+
+			this->ResultsGrid->Location = Point(28, 166);
+			this->ResultsGrid->Size = Drawing::Size(884, 403);
+			this->ResultsGrid->TabIndex = 1;
 			this->ResultsGrid->Anchor = AnchorStyles::Top | AnchorStyles::Bottom | AnchorStyles::Left | AnchorStyles::Right;
 			this->ResultsGrid->AllowUserToAddRows = false;
 			this->ResultsGrid->AllowUserToDeleteRows = false;
 			this->ResultsGrid->ReadOnly = true;
 			this->ResultsGrid->RowHeadersVisible = false;
 			this->ResultsGrid->EnableHeadersVisualStyles = false;
-			this->ResultsGrid->ColumnHeadersDefaultCellStyle->BackColor = Color::FromArgb(23, 65, 108);
+			this->ResultsGrid->ColumnHeadersDefaultCellStyle->BackColor = Color::FromArgb(108, 33, 75);
 			this->ResultsGrid->ColumnHeadersDefaultCellStyle->ForeColor = Color::White;
 			this->ResultsGrid->ColumnHeadersDefaultCellStyle->Font = gcnew Drawing::Font(L"Segoe UI", 11.5F, FontStyle::Bold);
 			this->ResultsGrid->ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode::AutoSize;
@@ -74,26 +96,31 @@ namespace LW23App {
 				column->SortMode = DataGridViewColumnSortMode::NotSortable;
 
 			this->SaveButton->Text = L"Сохранить в TXT";
-			this->SaveButton->Location = Point(28, 550);
+			this->SaveButton->Location = Point(28, 589);
 			this->SaveButton->Size = Drawing::Size(192, 44);
 			this->SaveButton->Anchor = AnchorStyles::Bottom | AnchorStyles::Left;
+			this->SaveButton->TabIndex = 2;
 			this->SaveButton->Click += gcnew EventHandler(this, &ResultForm::SaveButton_Click);
 
 			this->ExitTestButton->Text = L"К описанию теста";
-			this->ExitTestButton->Location = Point(234, 550);
+			this->ExitTestButton->Location = Point(234, 589);
 			this->ExitTestButton->Size = Drawing::Size(192, 44);
 			this->ExitTestButton->Anchor = AnchorStyles::Bottom | AnchorStyles::Left;
+			this->ExitTestButton->TabIndex = 3;
 			this->ExitTestButton->DialogResult = System::Windows::Forms::DialogResult::Cancel;
 			this->CancelButton = this->ExitTestButton;
 
 			this->AutoScaleDimensions = SizeF(96, 96);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
-			this->ClientSize = Drawing::Size(940, 620);
+			this->ClientSize = Drawing::Size(940, 660);
 			this->MinimumSize = Drawing::Size(690, 440);
 			this->StartPosition = FormStartPosition::CenterScreen;
 			this->Text = L"Итоги тестирования";
 			this->Controls->Add(this->TitleLabel);
 			this->Controls->Add(this->ScoreLabel);
+			this->Controls->Add(this->ScoreBar);
+			this->Controls->Add(this->ErrorsOnlyCheckBox);
+			this->Controls->Add(this->NoErrorsLabel);
 			this->Controls->Add(this->ResultsGrid);
 			this->Controls->Add(this->SaveButton);
 			this->Controls->Add(this->ExitTestButton);
@@ -105,19 +132,31 @@ namespace LW23App {
 
 		System::Void ResultForm_Load(Object^ sender, EventArgs^ e)
 		{
+			int correctCount = TestHandler::GetCorrectCount();
+			int total = TestHandler::GetQuestionCount();
+			array<Object^>^ statistics = {correctCount, total - correctCount, TestHandler::GetPercent(), TestHandler::GetGrade()};
 			this->ScoreLabel->Text = String::Format(
-				L"Правильных ответов: {0} из {1}     Выполнение: {2}%     Оценка: {3}",
-				TestHandler::GetCorrectCount(), TestHandler::GetQuestionCount(),
-				TestHandler::GetPercent(), TestHandler::GetGrade());
+				L"Верно: {0}     С ошибками: {1}     Выполнение: {2}%     Оценка: {3}", statistics);
+			this->ScoreBar->AccessibleName = this->ScoreLabel->Text;
+			this->ScoreBar->SetValues(correctCount, total);
 
 			TestHandler::OutputResults(this->ResultsGrid);
 			for (int i = 0; i < this->ResultsGrid->Rows->Count; i++) {
 				DataGridViewCell^ status = this->ResultsGrid->Rows[i]->Cells[2];
 				bool correct = TestHandler::GetQuestionScore(i) == 1;
-				status->Style->ForeColor = correct ? Color::FromArgb(24, 103, 66) : Color::FromArgb(154, 44, 44);
-				status->Style->BackColor = correct ? Color::FromArgb(224, 245, 232) : Color::FromArgb(253, 233, 232);
+				status->Style->ForeColor = correct ? Color::FromArgb(24, 103, 66) : Color::FromArgb(139, 34, 78);
+				status->Style->BackColor = correct ? Color::FromArgb(224, 245, 232) : Color::FromArgb(253, 229, 242);
 			}
 			this->ResultsGrid->ClearSelection();
+		}
+
+		System::Void ErrorsOnlyCheckBox_CheckedChanged(Object^ sender, EventArgs^ e)
+		{
+			bool errorsOnly = this->ErrorsOnlyCheckBox->Checked;
+			this->ResultsGrid->CurrentCell = nullptr;
+			for each (DataGridViewRow^ row in this->ResultsGrid->Rows)
+				row->Visible = !errorsOnly || TestHandler::GetQuestionScore(row->Index) == 0;
+			this->NoErrorsLabel->Visible = errorsOnly && TestHandler::GetCorrectCount() == TestHandler::GetQuestionCount();
 		}
 
 		System::Void SaveButton_Click(Object^ sender, EventArgs^ e)

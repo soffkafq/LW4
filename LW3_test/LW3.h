@@ -64,6 +64,7 @@ namespace LW23App {
 			   //
 			   // BaseContainer
 			   //
+			   this->BaseContainer->Padding = System::Windows::Forms::Padding(24, 24, 24, 16);
 			   this->BaseContainer->ColumnCount = 1;
 			   this->BaseContainer->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
 				   100)));
@@ -95,6 +96,7 @@ namespace LW23App {
 			   //
 			   // InfoContainer
 			   //
+			   this->InfoContainer->Anchor = System::Windows::Forms::AnchorStyles::None;
 			   this->InfoContainer->AutoSize = true;
 			   this->InfoContainer->AutoSizeMode = System::Windows::Forms::AutoSizeMode::GrowAndShrink;
 			   this->InfoContainer->ColumnCount = 1;
@@ -112,6 +114,7 @@ namespace LW23App {
 			   //
 			   // TopicLabel
 			   //
+			   this->TopicLabel->Anchor = System::Windows::Forms::AnchorStyles::Top;
 			   this->TopicLabel->AutoSize = true;
 			   this->TopicLabel->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Bold,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
@@ -119,22 +122,21 @@ namespace LW23App {
 			   this->TopicLabel->Name = L"TopicLabel";
 			   this->TopicLabel->Size = System::Drawing::Size(240, 32);
 			   this->TopicLabel->TabIndex = 0;
-			   this->TopicLabel->Text = L"Информация о тесте";
+			   this->TopicLabel->Text = L"Тест по большим данным";
 			   //
 			   // TopicText
 			   //
+			   this->TopicText->Anchor = System::Windows::Forms::AnchorStyles::Top;
 			   this->TopicText->AutoSize = true;
+			   this->TopicText->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			   this->TopicText->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			   this->TopicText->Location = System::Drawing::Point(3, 36);
-			   this->TopicText->MaximumSize = System::Drawing::Size(760, 0);
+			   this->TopicText->MaximumSize = System::Drawing::Size(540, 0);
 			   this->TopicText->Name = L"TopicText";
 			   this->TopicText->TabIndex = 1;
-			   this->TopicText->Text = L"Тест по книге: Железнов, М. М. Методы и технологии обработки больших данных : "
-				   L"учебно-методическое пособие / М. М. Железнов. — Москва : МИСИ-МГСУ, ЭБС АСВ, 2020. — 46 с. — "
-				   L"ISBN 978-5-7264-2193-3. — Текст : электронный // Цифровой образовательный ресурс IPR SMART : [сайт]. — "
-				   L"URL: https://www.iprbookshop.ru/101802.html (дата обращения: 27.08.2026).\r\n\r\n"
-				   L"Количество вопросов: 9. Перед переходом к следующему вопросу необходимо дать ответ на текущий.";
+			   this->TopicText->Text = L"Ответьте на вопросы об обработке больших данных, облачных сервисах "
+				   L"и машинном обучении. В конце можно разобрать ошибки и сохранить результаты.";
 			   //
 			   // ButtonsContainer
 			   //
@@ -180,12 +182,12 @@ namespace LW23App {
 			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
 			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(832, 553);
+			   this->ClientSize = System::Drawing::Size(680, 288);
 			   this->Controls->Add(this->BaseContainer);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			   this->Margin = System::Windows::Forms::Padding(6, 5, 6, 5);
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->MinimumSize = System::Drawing::Size(620, 290);
 			   this->Name = L"LW3Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			   this->Text = L"Лабораторные работы № 3 и 4 — Тестирование";
@@ -205,6 +207,6 @@ namespace LW23App {
 	}
 
 	private: System::Void StartTestButton_Click(System::Object^ sender, System::EventArgs^ e);
-	private: bool ShowQuestion(Form^ question);
+	private: bool ShowQuestion(Form^ question, int number);
 	};
 }
