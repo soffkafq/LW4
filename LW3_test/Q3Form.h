@@ -1,6 +1,6 @@
-#pragma once
+ï»¿#pragma once
 
-#include "Q4Form.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,7 +19,11 @@ namespace LW23App {
 		Q3Form(void)
 		{
 			InitializeComponent();
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &Q3Form::Q3Form_FormClosed);
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->QuestionLabel, 14.5F);
+			FormStyle::StyleButton(this->NextButton, true);
+			this->AcceptButton = this->NextButton;
+
 		}
 
 	protected:
@@ -57,7 +61,7 @@ namespace LW23App {
 			   this->QuestionLabel->MaximumSize = System::Drawing::Size(880, 0);
 			   this->QuestionLabel->Name = L"QuestionLabel";
 			   this->QuestionLabel->TabIndex = 0;
-			   this->QuestionLabel->Text = L"Âîïðîñ 3. Îòìåòüòå ïðèçíàêè, õàðàêòåðèçóþùèå àïïàðàòíî-ïðîãðàììíûå ðåàëèçàöèè áîëüøèõ âû÷èñëåíèé:";
+			   this->QuestionLabel->Text = L"Ð’Ð¾Ð¿Ñ€Ð¾Ñ 3. ÐžÑ‚Ð¼ÐµÑ‚ÑŒÑ‚Ðµ Ð¿Ñ€Ð¸Ð·Ð½Ð°ÐºÐ¸, Ñ…Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸Ð·ÑƒÑŽÑ‰Ð¸Ðµ Ð°Ð¿Ð¿Ð°Ñ€Ð°Ñ‚Ð½Ð¾-Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð½Ñ‹Ðµ Ñ€ÐµÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ð¸ Ð±Ð¾Ð»ÑŒÑˆÐ¸Ñ… Ð²Ñ‹Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ð¹:";
 			   //
 			   // cb1
 			   //
@@ -66,7 +70,7 @@ namespace LW23App {
 			   this->cb1->MaximumSize = System::Drawing::Size(850, 0);
 			   this->cb1->Name = L"cb1";
 			   this->cb1->TabIndex = 1;
-			   this->cb1->Text = L"Ðàñïðåäåëåíèå âû÷èñëåíèé íà çàäà÷è, îáðàáàòûâàåìûå ïàðàëëåëüíî ìíîæåñòâîì ïðîöåññîðîâ";
+			   this->cb1->Text = L"Ð Ð°ÑÐ¿Ñ€ÐµÐ´ÐµÐ»ÐµÐ½Ð¸Ðµ Ð²Ñ‹Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ð¹ Ð½Ð° Ð·Ð°Ð´Ð°Ñ‡Ð¸, Ð¾Ð±Ñ€Ð°Ð±Ð°Ñ‚Ñ‹Ð²Ð°ÐµÐ¼Ñ‹Ðµ Ð¿Ð°Ñ€Ð°Ð»Ð»ÐµÐ»ÑŒÐ½Ð¾ Ð¼Ð½Ð¾Ð¶ÐµÑÑ‚Ð²Ð¾Ð¼ Ð¿Ñ€Ð¾Ñ†ÐµÑÑÐ¾Ñ€Ð¾Ð²";
 			   //
 			   // cb2
 			   //
@@ -75,7 +79,7 @@ namespace LW23App {
 			   this->cb2->MaximumSize = System::Drawing::Size(850, 0);
 			   this->cb2->Name = L"cb2";
 			   this->cb2->TabIndex = 2;
-			   this->cb2->Text = L"Îãðàíè÷åííîå âðåìÿ âûïîëíåíèÿ çàäà÷è è ïðèíöèï ðàñïðåäåëåíèÿ íàãðóçêè";
+			   this->cb2->Text = L"ÐžÐ³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð½Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¸Ñ Ð·Ð°Ð´Ð°Ñ‡Ð¸ Ð¸ Ð¿Ñ€Ð¸Ð½Ñ†Ð¸Ð¿ Ñ€Ð°ÑÐ¿Ñ€ÐµÐ´ÐµÐ»ÐµÐ½Ð¸Ñ Ð½Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸";
 			   //
 			   // cb3
 			   //
@@ -84,7 +88,7 @@ namespace LW23App {
 			   this->cb3->MaximumSize = System::Drawing::Size(850, 0);
 			   this->cb3->Name = L"cb3";
 			   this->cb3->TabIndex = 3;
-			   this->cb3->Text = L"Ïîëíûé îòêàç îò ðåçåðâèðîâàíèÿ è çàùèòû îò ñáîåâ";
+			   this->cb3->Text = L"ÐŸÐ¾Ð»Ð½Ñ‹Ð¹ Ð¾Ñ‚ÐºÐ°Ð· Ð¾Ñ‚ Ñ€ÐµÐ·ÐµÑ€Ð²Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ Ð¸ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð¾Ñ‚ ÑÐ±Ð¾ÐµÐ²";
 			   //
 			   // cb4
 			   //
@@ -93,7 +97,7 @@ namespace LW23App {
 			   this->cb4->MaximumSize = System::Drawing::Size(850, 0);
 			   this->cb4->Name = L"cb4";
 			   this->cb4->TabIndex = 4;
-			   this->cb4->Text = L"Çàùèòà îò ñáîåâ, ïîòåðè è èñêàæåíèÿ èíôîðìàöèè";
+			   this->cb4->Text = L"Ð—Ð°Ñ‰Ð¸Ñ‚Ð° Ð¾Ñ‚ ÑÐ±Ð¾ÐµÐ², Ð¿Ð¾Ñ‚ÐµÑ€Ð¸ Ð¸ Ð¸ÑÐºÐ°Ð¶ÐµÐ½Ð¸Ñ Ð¸Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ð¸";
 			   //
 			   // NextButton
 			   //
@@ -102,16 +106,16 @@ namespace LW23App {
 			   this->NextButton->MinimumSize = System::Drawing::Size(180, 46);
 			   this->NextButton->Name = L"NextButton";
 			   this->NextButton->TabIndex = 5;
-			   this->NextButton->Text = L"Äàëåå";
+			   this->NextButton->Text = L"Ð”Ð°Ð»ÐµÐµ";
 			   this->NextButton->UseVisualStyleBackColor = true;
 			   this->NextButton->Click += gcnew System::EventHandler(this, &Q3Form::NextButton_Click);
 			   //
 			   // Q3Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(940, 620);
+			   this->ClientSize = System::Drawing::Size(940, 490);
 			   this->Controls->Add(this->NextButton);
 			   this->Controls->Add(this->cb4);
 			   this->Controls->Add(this->cb3);
@@ -120,25 +124,21 @@ namespace LW23App {
 			   this->Controls->Add(this->QuestionLabel);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->AutoScroll = true;
+			   this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			   this->MaximizeBox = false;
 			   this->Name = L"Q3Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Âîïðîñ 3";
+			   this->Text = L"Ð’Ð¾Ð¿Ñ€Ð¾Ñ 3";
 			   this->ResumeLayout(false);
 			   this->PerformLayout();
 		   }
 #pragma endregion
 
-	private: System::Void Q3Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void NextButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (TestHandler::Vopros3(this->cb1, this->cb2, this->cb3, this->cb4)) {
-			Q4Form^ next = gcnew Q4Form();
-			next->Owner = this->Owner;
-			next->Show();
-			this->Hide();
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
 	}
 	};

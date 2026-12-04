@@ -59,6 +59,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="FormStyle.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
     <ClInclude Include="LW1.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>

@@ -1,6 +1,6 @@
-#pragma once
+Ôªø#pragma once
 
-#include "Q9Form.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,8 +19,13 @@ namespace LW23App {
 		Q8Form(void)
 		{
 			InitializeComponent();
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->QuestionLabel, 14.5F);
+			FormStyle::StyleButton(this->NextButton, true);
+			this->AcceptButton = this->NextButton;
+			FormStyle::Note(this->ValueLabel);
 			this->Load += gcnew System::EventHandler(this, &Q8Form::Q8Form_Load);
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &Q8Form::Q8Form_FormClosed);
+
 		}
 
 	protected:
@@ -55,8 +60,8 @@ namespace LW23App {
 			   this->QuestionLabel->MaximumSize = System::Drawing::Size(880, 0);
 			   this->QuestionLabel->Name = L"QuestionLabel";
 			   this->QuestionLabel->TabIndex = 0;
-			   this->QuestionLabel->Text = L"¬ÓÔÓÒ 8.  ‡ÍÓÂ ÏËÌËÏ‡Î¸ÌÓÂ ‡ÒÒÚÓˇÌËÂ (‚ ÍËÎÓÏÂÚ‡ı) ÏÂÊ‰Û Â„ËÓÌ‡ÏË ‚ „ÂÓ„‡ÙË˜ÂÒÍÓÈ "
-				   L"Ó·Î‡ÒÚË Microsoft Azure Ó·ÂÒÔÂ˜Ë‚‡ÂÚ ÛÒÚÓÈ˜Ë‚ÓÒÚ¸ Í Â„ËÓÌ‡Î¸Ì˚Ï Ò·ÓˇÏ ÔË ÂÔÎËÍ‡ˆËË?";
+			   this->QuestionLabel->Text = L"–í–æ–ø—Ä–æ—Å 8. –ö–∞–∫–æ–µ –º–∏–Ω–∏–º–∞–ª—å–Ω–æ–µ —Ä–∞—Å—Å—Ç–æ—è–Ω–∏–µ (–≤ –∫–∏–ª–æ–º–µ—Ç—Ä–∞—Ö) –º–µ–∂–¥—É —Ä–µ–≥–∏–æ–Ω–∞–º–∏ –≤ –≥–µ–æ–≥—Ä–∞—Ñ–∏—á–µ—Å–∫–æ–π "
+				   L"–æ–±–ª–∞—Å—Ç–∏ Microsoft Azure –æ–±–µ—Å–ø–µ—á–∏–≤–∞–µ—Ç —É—Å—Ç–æ–π—á–∏–≤–æ—Å—Ç—å –∫ —Ä–µ–≥–∏–æ–Ω–∞–ª—å–Ω—ã–º —Å–±–æ—è–º –ø—Ä–∏ —Ä–µ–ø–ª–∏–∫–∞—Ü–∏–∏?";
 			   //
 			   // AnswerTrackBar
 			   //
@@ -73,7 +78,7 @@ namespace LW23App {
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			   this->ValueLabel->Location = System::Drawing::Point(28, 245);
 			   this->ValueLabel->Name = L"ValueLabel";
-			   this->ValueLabel->Text = L"¬˚·‡ÌÓ: 0 ÍÏ";
+			   this->ValueLabel->Text = L"–í—ã–±—Ä–∞–Ω–æ: 0 –∫–º";
 			   //
 			   // NextButton
 			   //
@@ -82,26 +87,28 @@ namespace LW23App {
 			   this->NextButton->MinimumSize = System::Drawing::Size(180, 46);
 			   this->NextButton->Name = L"NextButton";
 			   this->NextButton->TabIndex = 2;
-			   this->NextButton->Text = L"ƒ‡ÎÂÂ";
+			   this->NextButton->Text = L"–î–∞–ª–µ–µ";
 			   this->NextButton->UseVisualStyleBackColor = true;
 			   this->NextButton->Click += gcnew System::EventHandler(this, &Q8Form::NextButton_Click);
 			   //
 			   // Q8Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(940, 620);
+			   this->ClientSize = System::Drawing::Size(940, 380);
 			   this->Controls->Add(this->NextButton);
 			   this->Controls->Add(this->ValueLabel);
 			   this->Controls->Add(this->AnswerTrackBar);
 			   this->Controls->Add(this->QuestionLabel);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->AutoScroll = true;
+			   this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			   this->MaximizeBox = false;
 			   this->Name = L"Q8Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"¬ÓÔÓÒ 8";
+			   this->Text = L"–í–æ–ø—Ä–æ—Å 8";
 			   (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->AnswerTrackBar))->EndInit();
 			   this->ResumeLayout(false);
 			   this->PerformLayout();
@@ -113,23 +120,17 @@ namespace LW23App {
 		this->AnswerTrackBar->Maximum = 1000;
 		this->AnswerTrackBar->TickFrequency = 50;
 		this->AnswerTrackBar->Value = 0;
-		this->ValueLabel->Text = L"¬˚·‡ÌÓ: 0 ÍÏ";
+		this->ValueLabel->Text = L"–í—ã–±—Ä–∞–Ω–æ: 0 –∫–º";
 	}
 
 	private: System::Void AnswerTrackBar_Scroll(System::Object^ sender, System::EventArgs^ e) {
-		this->ValueLabel->Text = L"¬˚·‡ÌÓ: " + Convert::ToString(this->AnswerTrackBar->Value) + L" ÍÏ";
+		this->ValueLabel->Text = L"–í—ã–±—Ä–∞–Ω–æ: " + Convert::ToString(this->AnswerTrackBar->Value) + L" –∫–º";
 	}
 
-	private: System::Void Q8Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void NextButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (TestHandler::Vopros8(this->AnswerTrackBar)) {
-			Q9Form^ next = gcnew Q9Form();
-			next->Owner = this->Owner;
-			next->Show();
-			this->Hide();
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
 	}
 	};

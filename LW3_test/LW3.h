@@ -1,6 +1,6 @@
-#pragma once
+ï»¿#pragma once
 
-#include "Q1Form.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,7 +19,12 @@ namespace LW23App {
 		LW3Form(void)
 		{
 			InitializeComponent();
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &LW3Form::LW3Form_FormClosed);
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->LabaratoryWorkLabel, 17.0F);
+			FormStyle::Heading(this->TopicLabel, 13.0F);
+			FormStyle::Note(this->TopicText);
+			FormStyle::StyleButton(this->StartTestButton, true);
+
 		}
 
 	protected:
@@ -85,7 +90,7 @@ namespace LW23App {
 			   this->LabaratoryWorkLabel->Name = L"LabaratoryWorkLabel";
 			   this->LabaratoryWorkLabel->Size = System::Drawing::Size(768, 64);
 			   this->LabaratoryWorkLabel->TabIndex = 0;
-			   this->LabaratoryWorkLabel->Text = L"Ëàáîðàòîðíàÿ ðàáîòà ¹ 3\r\n«Ðàçðàáîòêà òåñòîâîé ïðîãðàììû»";
+			   this->LabaratoryWorkLabel->Text = L"Ð›Ð°Ð±Ð¾Ñ€Ð°Ñ‚Ð¾Ñ€Ð½Ñ‹Ðµ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ â„– 3 Ð¸ 4\r\nÂ«Ð Ð°Ð·Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ° Ñ‚ÐµÑÑ‚Ð¾Ð²Ð¾Ð¹ Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ñ‹Â»";
 			   this->LabaratoryWorkLabel->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			   //
 			   // InfoContainer
@@ -114,7 +119,7 @@ namespace LW23App {
 			   this->TopicLabel->Name = L"TopicLabel";
 			   this->TopicLabel->Size = System::Drawing::Size(240, 32);
 			   this->TopicLabel->TabIndex = 0;
-			   this->TopicLabel->Text = L"Èíôîðìàöèÿ î òåñòå";
+			   this->TopicLabel->Text = L"Ð˜Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ Ð¾ Ñ‚ÐµÑÑ‚Ðµ";
 			   //
 			   // TopicText
 			   //
@@ -122,14 +127,14 @@ namespace LW23App {
 			   this->TopicText->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			   this->TopicText->Location = System::Drawing::Point(3, 36);
-			   this->TopicText->MaximumSize = System::Drawing::Size(880, 0);
+			   this->TopicText->MaximumSize = System::Drawing::Size(760, 0);
 			   this->TopicText->Name = L"TopicText";
 			   this->TopicText->TabIndex = 1;
-			   this->TopicText->Text = L"Òåñò ïî êíèãå: Æåëåçíîâ, Ì. Ì. Ìåòîäû è òåõíîëîãèè îáðàáîòêè áîëüøèõ äàííûõ : "
-				   L"ó÷åáíî-ìåòîäè÷åñêîå ïîñîáèå / Ì. Ì. Æåëåçíîâ. — Ìîñêâà : ÌÈÑÈ-ÌÃÑÓ, ÝÁÑ ÀÑÂ, 2020. — 46 ñ. — "
-				   L"ISBN 978-5-7264-2193-3. — Òåêñò : ýëåêòðîííûé // Öèôðîâîé îáðàçîâàòåëüíûé ðåñóðñ IPR SMART : [ñàéò]. — "
-				   L"URL: https://www.iprbookshop.ru/101802.html (äàòà îáðàùåíèÿ: 27.08.2026).\r\n\r\n"
-				   L"Êîëè÷åñòâî âîïðîñîâ: 9. Ïåðåä ïåðåõîäîì ê ñëåäóþùåìó âîïðîñó íåîáõîäèìî äàòü îòâåò íà òåêóùèé.";
+			   this->TopicText->Text = L"Ð¢ÐµÑÑ‚ Ð¿Ð¾ ÐºÐ½Ð¸Ð³Ðµ: Ð–ÐµÐ»ÐµÐ·Ð½Ð¾Ð², Ðœ. Ðœ. ÐœÐµÑ‚Ð¾Ð´Ñ‹ Ð¸ Ñ‚ÐµÑ…Ð½Ð¾Ð»Ð¾Ð³Ð¸Ð¸ Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸ Ð±Ð¾Ð»ÑŒÑˆÐ¸Ñ… Ð´Ð°Ð½Ð½Ñ‹Ñ… : "
+				   L"ÑƒÑ‡ÐµÐ±Ð½Ð¾-Ð¼ÐµÑ‚Ð¾Ð´Ð¸Ñ‡ÐµÑÐºÐ¾Ðµ Ð¿Ð¾ÑÐ¾Ð±Ð¸Ðµ / Ðœ. Ðœ. Ð–ÐµÐ»ÐµÐ·Ð½Ð¾Ð². â€” ÐœÐ¾ÑÐºÐ²Ð° : ÐœÐ˜Ð¡Ð˜-ÐœÐ“Ð¡Ð£, Ð­Ð‘Ð¡ ÐÐ¡Ð’, 2020. â€” 46 Ñ. â€” "
+				   L"ISBN 978-5-7264-2193-3. â€” Ð¢ÐµÐºÑÑ‚ : ÑÐ»ÐµÐºÑ‚Ñ€Ð¾Ð½Ð½Ñ‹Ð¹ // Ð¦Ð¸Ñ„Ñ€Ð¾Ð²Ð¾Ð¹ Ð¾Ð±Ñ€Ð°Ð·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ð¹ Ñ€ÐµÑÑƒÑ€Ñ IPR SMART : [ÑÐ°Ð¹Ñ‚]. â€” "
+				   L"URL: https://www.iprbookshop.ru/101802.html (Ð´Ð°Ñ‚Ð° Ð¾Ð±Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ñ: 27.08.2026).\r\n\r\n"
+				   L"ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ð²Ð¾Ð¿Ñ€Ð¾ÑÐ¾Ð²: 9. ÐŸÐµÑ€ÐµÐ´ Ð¿ÐµÑ€ÐµÑ…Ð¾Ð´Ð¾Ð¼ Ðº ÑÐ»ÐµÐ´ÑƒÑŽÑ‰ÐµÐ¼Ñƒ Ð²Ð¾Ð¿Ñ€Ð¾ÑÑƒ Ð½ÐµÐ¾Ð±Ñ…Ð¾Ð´Ð¸Ð¼Ð¾ Ð´Ð°Ñ‚ÑŒ Ð¾Ñ‚Ð²ÐµÑ‚ Ð½Ð° Ñ‚ÐµÐºÑƒÑ‰Ð¸Ð¹.";
 			   //
 			   // ButtonsContainer
 			   //
@@ -155,7 +160,7 @@ namespace LW23App {
 			   this->ReturnButton->Name = L"ReturnButton";
 			   this->ReturnButton->Size = System::Drawing::Size(93, 43);
 			   this->ReturnButton->TabIndex = 0;
-			   this->ReturnButton->Text = L"Íàçàä";
+			   this->ReturnButton->Text = L"ÐÐ°Ð·Ð°Ð´";
 			   this->ReturnButton->UseVisualStyleBackColor = true;
 			   this->ReturnButton->Click += gcnew System::EventHandler(this, &LW3Form::ReturnButton_Click);
 			   //
@@ -166,15 +171,15 @@ namespace LW23App {
 			   this->StartTestButton->Name = L"StartTestButton";
 			   this->StartTestButton->Size = System::Drawing::Size(220, 43);
 			   this->StartTestButton->TabIndex = 1;
-			   this->StartTestButton->Text = L"Íà÷àòü òåñò";
+			   this->StartTestButton->Text = L"ÐÐ°Ñ‡Ð°Ñ‚ÑŒ Ñ‚ÐµÑÑ‚";
 			   this->StartTestButton->UseVisualStyleBackColor = true;
 			   this->StartTestButton->Click += gcnew System::EventHandler(this, &LW3Form::StartTestButton_Click);
 			   //
 			   // LW3Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			   this->AutoSize = true;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
+			   this->AutoScroll = true;
 			   this->ClientSize = System::Drawing::Size(832, 553);
 			   this->Controls->Add(this->BaseContainer);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
@@ -183,7 +188,7 @@ namespace LW23App {
 			   this->MinimumSize = System::Drawing::Size(850, 600);
 			   this->Name = L"LW3Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Ëàáîðàòîðíàÿ ðàáîòà ¹ 3 — Òåñòèðîâàíèå";
+			   this->Text = L"Ð›Ð°Ð±Ð¾Ñ€Ð°Ñ‚Ð¾Ñ€Ð½Ñ‹Ðµ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ â„– 3 Ð¸ 4 â€” Ð¢ÐµÑÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ";
 			   this->BaseContainer->ResumeLayout(false);
 			   this->BaseContainer->PerformLayout();
 			   this->InfoContainer->ResumeLayout(false);
@@ -194,23 +199,12 @@ namespace LW23App {
 		   }
 #pragma endregion
 
-	private: System::Void LW3Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void ReturnButton_Click(System::Object^ sender, System::EventArgs^ e) {
-		if (this->Owner != nullptr) {
-			this->Owner->Show();
-		}
 		this->Close();
 	}
 
-	private: System::Void StartTestButton_Click(System::Object^ sender, System::EventArgs^ e) {
-		TestHandler::ResetTest();
-		Q1Form^ q1 = gcnew Q1Form();
-		q1->Owner = this->Owner;
-		q1->Show();
-		this->Hide();
-	}
+	private: System::Void StartTestButton_Click(System::Object^ sender, System::EventArgs^ e);
+	private: bool ShowQuestion(Form^ question);
 	};
 }

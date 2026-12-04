@@ -1,4 +1,6 @@
-#pragma once
+п»ї#pragma once
+
+#include "FormStyle.h"
 
 using namespace Microsoft::VisualBasic;
 using namespace LW_DLL;
@@ -18,12 +20,18 @@ namespace LW23App {
 		LW2Form(void)
 		{
 			InitializeComponent();
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &LW2Form::LW2Form_FormClosed);
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->LabaratoryWorkLabel, 15.0F);
+			FormStyle::Heading(this->TaskLabel, 11.5F);
+			FormStyle::Heading(this->OriginalMatrixLabel, 11.5F);
+			FormStyle::Heading(this->ParentClassResultingArrayLabel, 11.5F);
+			FormStyle::StyleButton(this->ProcessButton, true);
+
 		}
 
 	protected:
 		/// <summary>
-		/// Освободить все используемые ресурсы.
+		/// РћСЃРІРѕР±РѕРґРёС‚СЊ РІСЃРµ РёСЃРїРѕР»СЊР·СѓРµРјС‹Рµ СЂРµСЃСѓСЂСЃС‹.
 		/// </summary>
 		~LW2Form()
 		{
@@ -60,14 +68,14 @@ namespace LW23App {
 
 	private:
 		/// <summary>
-		/// Обязательная переменная конструктора.
+		/// РћР±СЏР·Р°С‚РµР»СЊРЅР°СЏ РїРµСЂРµРјРµРЅРЅР°СЏ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР°.
 		/// </summary>
 		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Требуемый метод для поддержки конструктора — не изменяйте 
-		/// содержимое этого метода с помощью редактора кода.
+		/// РўСЂРµР±СѓРµРјС‹Р№ РјРµС‚РѕРґ РґР»СЏ РїРѕРґРґРµСЂР¶РєРё РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР° вЂ” РЅРµ РёР·РјРµРЅСЏР№С‚Рµ
+		/// СЃРѕРґРµСЂР¶РёРјРѕРµ СЌС‚РѕРіРѕ РјРµС‚РѕРґР° СЃ РїРѕРјРѕС‰СЊСЋ СЂРµРґР°РєС‚РѕСЂР° РєРѕРґР°.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -107,7 +115,9 @@ namespace LW23App {
 			this->BaseContainer->Controls->Add(this->ButtonsContainer, 0, 3);
 			this->BaseContainer->Controls->Add(this->TaskContainer, 0, 1);
 			this->BaseContainer->Controls->Add(this->LabaratoryWorkLabel, 0, 0);
-			this->BaseContainer->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->BaseContainer->Dock = DockStyle::Top;
+			this->BaseContainer->AutoSize = true;
+			this->BaseContainer->AutoSizeMode = System::Windows::Forms::AutoSizeMode::GrowAndShrink;
 			this->BaseContainer->Location = System::Drawing::Point(0, 0);
 			this->BaseContainer->Name = L"BaseContainer";
 			this->BaseContainer->RowCount = 4;
@@ -166,6 +176,7 @@ namespace LW23App {
 				100)));
 			this->ParentClassResultingArrayContainer->Controls->Add(this->ParentClassResultingArrayLabel, 0, 0);
 			this->ParentClassResultingArrayContainer->Controls->Add(this->ParentClassResultingArrayGrid, 0, 1);
+			this->ParentClassResultingArrayContainer->Dock = DockStyle::Top;
 			this->ParentClassResultingArrayContainer->Location = System::Drawing::Point(4, 4);
 			this->ParentClassResultingArrayContainer->Name = L"ParentClassResultingArrayContainer";
 			this->ParentClassResultingArrayContainer->RowCount = 2;
@@ -184,7 +195,7 @@ namespace LW23App {
 			this->ParentClassResultingArrayLabel->Name = L"ParentClassResultingArrayLabel";
 			this->ParentClassResultingArrayLabel->Size = System::Drawing::Size(283, 50);
 			this->ParentClassResultingArrayLabel->TabIndex = 0;
-			this->ParentClassResultingArrayLabel->Text = L"Элементы меньше среднего арифметического:";
+			this->ParentClassResultingArrayLabel->Text = L"Р­Р»РµРјРµРЅС‚С‹ РјРµРЅСЊС€Рµ СЃСЂРµРґРЅРµРіРѕ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРіРѕ:";
 			// 
 			// ParentClassResultingArrayGrid
 			// 
@@ -192,9 +203,12 @@ namespace LW23App {
 			this->ParentClassResultingArrayGrid->AutoSizeRowsMode = System::Windows::Forms::DataGridViewAutoSizeRowsMode::AllCells;
 			this->ParentClassResultingArrayGrid->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->ParentClassResultingArrayGrid->ColumnHeadersVisible = false;
+			this->ParentClassResultingArrayGrid->Dock = DockStyle::Top;
 			this->ParentClassResultingArrayGrid->Location = System::Drawing::Point(3, 53);
 			this->ParentClassResultingArrayGrid->Name = L"ParentClassResultingArrayGrid";
+			this->ParentClassResultingArrayGrid->AllowUserToAddRows = false;
 			this->ParentClassResultingArrayGrid->ReadOnly = true;
+			this->ParentClassResultingArrayGrid->ScrollBars = System::Windows::Forms::ScrollBars::Horizontal;
 			this->ParentClassResultingArrayGrid->RowHeadersVisible = false;
 			this->ParentClassResultingArrayGrid->RowHeadersWidth = 51;
 			this->ParentClassResultingArrayGrid->RowTemplate->Height = 24;
@@ -210,6 +224,7 @@ namespace LW23App {
 				100)));
 			this->OriginalMatrixContainer->Controls->Add(this->OriginalMatrixLabel, 0, 0);
 			this->OriginalMatrixContainer->Controls->Add(this->OriginalMatrixGrid, 0, 1);
+			this->OriginalMatrixContainer->Dock = DockStyle::Top;
 			this->OriginalMatrixContainer->Location = System::Drawing::Point(4, 4);
 			this->OriginalMatrixContainer->Name = L"OriginalMatrixContainer";
 			this->OriginalMatrixContainer->RowCount = 2;
@@ -226,7 +241,7 @@ namespace LW23App {
 			this->OriginalMatrixLabel->Name = L"OriginalMatrixLabel";
 			this->OriginalMatrixLabel->Size = System::Drawing::Size(230, 33);
 			this->OriginalMatrixLabel->TabIndex = 3;
-			this->OriginalMatrixLabel->Text = L"Исходная матрица";
+			this->OriginalMatrixLabel->Text = L"РСЃС…РѕРґРЅР°СЏ РјР°С‚СЂРёС†Р°";
 			// 
 			// OriginalMatrixGrid
 			// 
@@ -234,8 +249,10 @@ namespace LW23App {
 			this->OriginalMatrixGrid->AutoSizeRowsMode = System::Windows::Forms::DataGridViewAutoSizeRowsMode::AllCells;
 			this->OriginalMatrixGrid->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->OriginalMatrixGrid->ColumnHeadersVisible = false;
+			this->OriginalMatrixGrid->Dock = DockStyle::Top;
 			this->OriginalMatrixGrid->Location = System::Drawing::Point(3, 36);
 			this->OriginalMatrixGrid->Name = L"OriginalMatrixGrid";
+			this->OriginalMatrixGrid->AllowUserToAddRows = false;
 			this->OriginalMatrixGrid->ReadOnly = true;
 			this->OriginalMatrixGrid->RowHeadersVisible = false;
 			this->OriginalMatrixGrid->RowHeadersWidth = 51;
@@ -267,7 +284,7 @@ namespace LW23App {
 			this->ReturnButton->Name = L"ReturnButton";
 			this->ReturnButton->Size = System::Drawing::Size(93, 43);
 			this->ReturnButton->TabIndex = 0;
-			this->ReturnButton->Text = L"Назад";
+			this->ReturnButton->Text = L"РќР°Р·Р°Рґ";
 			this->ReturnButton->UseVisualStyleBackColor = true;
 			this->ReturnButton->Click += gcnew System::EventHandler(this, &LW2Form::ReturnButton_Click);
 			// 
@@ -278,7 +295,7 @@ namespace LW23App {
 			this->ProcessButton->Name = L"ProcessButton";
 			this->ProcessButton->Size = System::Drawing::Size(300, 43);
 			this->ProcessButton->TabIndex = 1;
-			this->ProcessButton->Text = L"Задать размер матрицы";
+			this->ProcessButton->Text = L"Р—Р°РґР°С‚СЊ СЂР°Р·РјРµСЂ РјР°С‚СЂРёС†С‹";
 			this->ProcessButton->UseVisualStyleBackColor = true;
 			this->ProcessButton->Click += gcnew System::EventHandler(this, &LW2Form::ProcessButton_Click);
 			// 
@@ -308,7 +325,7 @@ namespace LW23App {
 			this->TaskLabel->Name = L"TaskLabel";
 			this->TaskLabel->Size = System::Drawing::Size(115, 32);
 			this->TaskLabel->TabIndex = 0;
-			this->TaskLabel->Text = L"Задание";
+			this->TaskLabel->Text = L"Р—Р°РґР°РЅРёРµ";
 			// 
 			// TaskText
 			// 
@@ -319,9 +336,9 @@ namespace LW23App {
 			this->TaskText->MaximumSize = System::Drawing::Size(760, 0);
 			this->TaskText->Name = L"TaskText";
 			this->TaskText->TabIndex = 1;
-			this->TaskText->Text = L"Вариант 11. Вычислить среднее арифметическое элементов, расположенных ниже "
-				L"побочной диагонали матрицы, и сформировать новый массив из элементов, "
-				L"которые меньше найденного среднего значения.";			// 
+			this->TaskText->Text = L"Р’Р°СЂРёР°РЅС‚ 11. Р’С‹С‡РёСЃР»РёС‚СЊ СЃСЂРµРґРЅРµРµ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРµ СЌР»РµРјРµРЅС‚РѕРІ, СЂР°СЃРїРѕР»РѕР¶РµРЅРЅС‹С… РЅРёР¶Рµ "
+				L"РїРѕР±РѕС‡РЅРѕР№ РґРёР°РіРѕРЅР°Р»Рё РјР°С‚СЂРёС†С‹, Рё СЃС„РѕСЂРјРёСЂРѕРІР°С‚СЊ РЅРѕРІС‹Р№ РјР°СЃСЃРёРІ РёР· СЌР»РµРјРµРЅС‚РѕРІ, "
+				L"РєРѕС‚РѕСЂС‹Рµ РјРµРЅСЊС€Рµ РЅР°Р№РґРµРЅРЅРѕРіРѕ СЃСЂРµРґРЅРµРіРѕ Р·РЅР°С‡РµРЅРёСЏ.";
 			// LabaratoryWorkLabel
 			// 
 			this->LabaratoryWorkLabel->Anchor = System::Windows::Forms::AnchorStyles::Top;
@@ -332,16 +349,16 @@ namespace LW23App {
 			this->LabaratoryWorkLabel->Name = L"LabaratoryWorkLabel";
 			this->LabaratoryWorkLabel->Size = System::Drawing::Size(768, 96);
 			this->LabaratoryWorkLabel->TabIndex = 4;
-			this->LabaratoryWorkLabel->Text = L"Лабораторная работа № 2 \r\n«Реализация класса-наследника на основе ранее созданног"
-				L"о класса»";
+			this->LabaratoryWorkLabel->Text = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° в„– 2 \r\nВ«Р РµР°Р»РёР·Р°С†РёСЏ РєР»Р°СЃСЃР°-РЅР°СЃР»РµРґРЅРёРєР° РЅР° РѕСЃРЅРѕРІРµ СЂР°РЅРµРµ СЃРѕР·РґР°РЅРЅРѕРі"
+				L"Рѕ РєР»Р°СЃСЃР°В»";
 			this->LabaratoryWorkLabel->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			// 
 			// LW2Form
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->AutoSize = true;
-			this->ClientSize = System::Drawing::Size(832, 553);
+			this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
+			this->AutoScroll = true;
+			this->ClientSize = System::Drawing::Size(922, 620);
 			this->Controls->Add(this->BaseContainer);
 			this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
@@ -349,7 +366,7 @@ namespace LW23App {
 			this->MinimumSize = System::Drawing::Size(850, 600);
 			this->Name = L"LW2Form";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			this->Text = L"Лабораторная работа № 2 - Вариант 11";
+			this->Text = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° в„– 2 - Р’Р°СЂРёР°РЅС‚ 11";
 			this->BaseContainer->ResumeLayout(false);
 			this->BaseContainer->PerformLayout();
 			this->OutputArraysContainer->ResumeLayout(false);
@@ -370,11 +387,7 @@ namespace LW23App {
 
 		}
 #pragma endregion
-	private: System::Void LW2Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 	private: System::Void ReturnButton_Click(System::Object^ sender, System::EventArgs^ e) {
-		Owner->Show();
 		this->Close();
 	}
 	private: System::Void ProcessButton_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -382,72 +395,69 @@ namespace LW23App {
 		int rows = 0, cols = 0;
 		try {
 			while (true) {
-				String^ r = Interaction::InputBox("Укажите число строк матрицы:", "Ввод числа строк", "4", -1, -1);
+				String^ r = Interaction::InputBox(L"РЈРєР°Р¶РёС‚Рµ С‡РёСЃР»Рѕ СЃС‚СЂРѕРє РјР°С‚СЂРёС†С‹:", L"Р’РІРѕРґ С‡РёСЃР»Р° СЃС‚СЂРѕРє", "4", -1, -1);
 				if (String::IsNullOrEmpty(r))
 					return;
 				if (Int32::TryParse(r, rows)) {
 					if (rows <= 0)
-						MessageBox::Show("Количество строк должно быть положительным числом!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+						MessageBox::Show(L"РљРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚СЂРѕРє РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј С‡РёСЃР»РѕРј!", L"РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 					else if (rows > 50)
-						MessageBox::Show("Слишком большое значение!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+						MessageBox::Show(L"РЎР»РёС€РєРѕРј Р±РѕР»СЊС€РѕРµ Р·РЅР°С‡РµРЅРёРµ!", L"РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 					else
 						break;
 				}
 				else
-					MessageBox::Show("Неизвестная ошибка! Попробуйте ввести число ещё раз.", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+					MessageBox::Show(L"РќРµРёР·РІРµСЃС‚РЅР°СЏ РѕС€РёР±РєР°! РџРѕРїСЂРѕР±СѓР№С‚Рµ РІРІРµСЃС‚Рё С‡РёСЃР»Рѕ РµС‰С‘ СЂР°Р·.", L"РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
 			while (true) {
-				String^ c = Interaction::InputBox("Укажите число столбцов матрицы:", "Ввод числа столбцов", "4", -1, -1);
+				String^ c = Interaction::InputBox(L"РЈРєР°Р¶РёС‚Рµ С‡РёСЃР»Рѕ СЃС‚РѕР»Р±С†РѕРІ РјР°С‚СЂРёС†С‹:", L"Р’РІРѕРґ С‡РёСЃР»Р° СЃС‚РѕР»Р±С†РѕРІ", "4", -1, -1);
 				if (String::IsNullOrEmpty(c))
 					return;
 				if (Int32::TryParse(c, cols)) {
 					if (cols <= 0)
-						MessageBox::Show("Количество столбцов должно быть положительным числом!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+						MessageBox::Show(L"РљРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚РѕР»Р±С†РѕРІ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј С‡РёСЃР»РѕРј!", L"РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 					else if (cols > 50)
-						MessageBox::Show("Слишком большое значение!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+						MessageBox::Show(L"РЎР»РёС€РєРѕРј Р±РѕР»СЊС€РѕРµ Р·РЅР°С‡РµРЅРёРµ!", L"РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 					else
 						break;
 				}
 				else
-					MessageBox::Show("Неизвестная ошибка! Попробуйте ввести число ещё раз.", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+					MessageBox::Show(L"РќРµРёР·РІРµСЃС‚РЅР°СЏ РѕС€РёР±РєР°! РџРѕРїСЂРѕР±СѓР№С‚Рµ РІРІРµСЃС‚Рё С‡РёСЃР»Рѕ РµС‰С‘ СЂР°Р·.", L"РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
 
 			System::String^ msg;
 
-			// Генерируем и выводим матрицу
+			// Р“РµРЅРµСЂРёСЂСѓРµРј Рё РІС‹РІРѕРґРёРј РјР°С‚СЂРёС†Сѓ
 			mat = AdvancedMatrixHandler::GenerateMatrix(rows, cols);
 			AdvancedMatrixHandler::OutputMatrix(mat, rows, cols, OriginalMatrixGrid);
 
-			// 1. Вычисляем среднее арифметическое элементов ниже побочной диагонали (метод наследника)
+			// 1. Р’С‹С‡РёСЃР»СЏРµРј СЃСЂРµРґРЅРµРµ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРµ СЌР»РµРјРµРЅС‚РѕРІ РЅРёР¶Рµ РїРѕР±РѕС‡РЅРѕР№ РґРёР°РіРѕРЅР°Р»Рё (РјРµС‚РѕРґ РЅР°СЃР»РµРґРЅРёРєР°)
 			double avgValue = AdvancedMatrixHandler::AverageBelowAntiDiagonal(mat, rows, cols);
 
-			msg = "Среднее арифметическое элементов ниже побочной диагонали равно: " + avgValue.ToString("F2");
+			msg = L"РЎСЂРµРґРЅРµРµ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРµ СЌР»РµРјРµРЅС‚РѕРІ РЅРёР¶Рµ РїРѕР±РѕС‡РЅРѕР№ РґРёР°РіРѕРЅР°Р»Рё СЂР°РІРЅРѕ: " + avgValue.ToString("F2");
 
-			// 2. Формируем массив из элементов, которые меньше найденного среднего арифметического
+			// 2. Р¤РѕСЂРјРёСЂСѓРµРј РјР°СЃСЃРёРІ РёР· СЌР»РµРјРµРЅС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ РјРµРЅСЊС€Рµ РЅР°Р№РґРµРЅРЅРѕРіРѕ СЃСЂРµРґРЅРµРіРѕ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРіРѕ
 			int arraySize = 0;
 			arr = AdvancedMatrixHandler::FormNewArray(mat, rows, cols, avgValue, arraySize);
 
+			AdvancedMatrixHandler::OutputArray(arr, arraySize, ParentClassResultingArrayGrid);
 			if (arraySize > 0) {
-				AdvancedMatrixHandler::OutputArray(arr, arraySize, ParentClassResultingArrayGrid);
-				msg += "\nСформирован массив из " + arraySize + " элементов, меньших найденного среднего значения.";
+				msg += L"\nРЎС„РѕСЂРјРёСЂРѕРІР°РЅ РјР°СЃСЃРёРІ РёР· " + arraySize + L" СЌР»РµРјРµРЅС‚РѕРІ, РјРµРЅСЊС€РёС… РЅР°Р№РґРµРЅРЅРѕРіРѕ СЃСЂРµРґРЅРµРіРѕ Р·РЅР°С‡РµРЅРёСЏ.";
 			}
 			else {
-				// Очищаем сетку, если элементов нет
-				int dummy[1] = { 0 };
-				AdvancedMatrixHandler::OutputArray(dummy, 0, ParentClassResultingArrayGrid);
-				msg += "\nЭлементов, меньших найденного среднего значения, в матрице не найдено.";
+				msg += L"\nР­Р»РµРјРµРЅС‚РѕРІ, РјРµРЅСЊС€РёС… РЅР°Р№РґРµРЅРЅРѕРіРѕ СЃСЂРµРґРЅРµРіРѕ Р·РЅР°С‡РµРЅРёСЏ, РІ РјР°С‚СЂРёС†Рµ РЅРµ РЅР°Р№РґРµРЅРѕ.";
 			}
 
 			MessageBox::Show(
 				msg,
-				"Результат",
+				L"Р РµР·СѓР»СЊС‚Р°С‚",
 				MessageBoxButtons::OK,
 				MessageBoxIcon::Information
 			);
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show(
-				"Непредвиденная ошибка: " + ex->Message, "Ошибка",
+				L"РќРµРїСЂРµРґРІРёРґРµРЅРЅР°СЏ РѕС€РёР±РєР°: " + ex->Message, L"РћС€РёР±РєР°",
 				MessageBoxButtons::OK,
 				MessageBoxIcon::Error
 			);

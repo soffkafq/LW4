@@ -7,13 +7,35 @@ namespace LW3_DLL {
 
 	public ref class TestHandler
 	{
-	public:
+	private:
+		literal int QuestionCount = 9;
+		static initonly String^ ColdPath =
+			L"Долгосрочное хранение данных, оптимизированное по размеру и стоимости";
+		static initonly String^ HotPath =
+			L"Анализ потока событий почти в реальном времени для обнаружения аномалий и создания оповещений";
+		static initonly String^ LambdaArchitecture =
+			L"Архитектура обработки потоков данных с разделением на пакетный уровень и уровень ускорения";
 		static int n = 0;
-		static array<int>^ mas = gcnew array<int>(9);
+		static array<int>^ mas = gcnew array<int>(QuestionCount);
+		static array<String^>^ answers = gcnew array<String^>(QuestionCount);
+
+		static bool SaveAnswer(int index, String^ answer, bool correct);
+		static String^ GetAnswerStatus(int index);
+
+	public:
 
 		static void ResetTest();
 		static int GetCorrectCount();
 		static int GetQuestionScore(int index);
+		static int GetQuestionCount();
+		static int GetPercent();
+		static int GetGrade();
+		static void OutputResults(DataGridView^ grid);
+		static void SaveResults(String^ path);
+
+		static void LoadVopros4(ListBox^ box);
+		static void LoadVopros6(ComboBox^ box);
+		static void LoadVopros7(CheckedListBox^ box);
 
 		static bool Vopros1(TextBox^ tb);
 		static bool Vopros2(RadioButton^ rb1, RadioButton^ rb2, RadioButton^ rb3, RadioButton^ rb4);

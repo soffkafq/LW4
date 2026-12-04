@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include <cstdlib>
 #include <ctime>
 
@@ -58,29 +58,25 @@ namespace LW_DLL {
     }
 
     void MatrixHandler::OutputArray(int* arr, int len, DataGridView^ grid) {
-        if (arr == nullptr || len <= 0) {
-            grid->RowCount = 1;
-            grid->ColumnCount = 1;
-            return;
+        grid->AllowUserToAddRows = false;
+        grid->Rows->Clear();
+        grid->ColumnCount = (arr == nullptr || len <= 0) ? 0 : len;
+
+        if (grid->ColumnCount > 0) {
+            grid->RowCount = 2;
+            for (int i = 0; i < len; i++) {
+                grid->Rows[0]->Cells[i]->Value = "[" + i + "]";
+                grid->Rows[1]->Cells[i]->Value = arr[i];
+            }
+            grid->AutoResizeRows(DataGridViewAutoSizeRowsMode::AllCells);
         }
 
-        grid->ColumnCount = len;
-        grid->RowCount = 2;
-
-        for (int i = 0; i < len; i++) {
-            grid->Rows[0]->Cells[i]->Value = "[" + i + "]";
-            grid->Rows[1]->Cells[i]->Value = arr[i];
-        }
-
-        int width = 0;
-        for (int s = 0; s < grid->ColumnCount; s++)
-            width += grid->Columns[s]->Width;
-        if (width > 730)
-            grid->Width = 730;
-        else
-            grid->Width = width + 3;
-
-        grid->Height = grid->Rows[0]->Height + grid->Rows[1]->Height + 3;
+        // Оставляем место для индексов, значений и горизонтальной прокрутки.
+        int height = grid->Rows->GetRowsHeight(DataGridViewElementStates::Visible) +
+            SystemInformation::HorizontalScrollBarHeight + 4;
+        grid->MinimumSize = System::Drawing::Size(0, height);
+        grid->Height = height;
+        grid->ClearSelection();
     }
 
     int MatrixHandler::CountRequieredNumbers(int** matrix, int rows, int cols) {

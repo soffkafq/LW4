@@ -1,6 +1,6 @@
-#pragma once
+п»ї#pragma once
 
-#include "ResultForm.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,8 +19,13 @@ namespace LW23App {
 		Q9Form(void)
 		{
 			InitializeComponent();
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->QuestionLabel, 14.5F);
+			FormStyle::StyleButton(this->FinishButton, true);
+			this->AcceptButton = this->FinishButton;
+			FormStyle::Note(this->ValueLabel);
 			this->Load += gcnew System::EventHandler(this, &Q9Form::Q9Form_Load);
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &Q9Form::Q9Form_FormClosed);
+
 		}
 
 	protected:
@@ -54,8 +59,8 @@ namespace LW23App {
 			   this->QuestionLabel->MaximumSize = System::Drawing::Size(880, 0);
 			   this->QuestionLabel->Name = L"QuestionLabel";
 			   this->QuestionLabel->TabIndex = 0;
-			   this->QuestionLabel->Text = L"Вопрос 9. На сколько процентов данных обычно делят выборку в обучающий набор "
-				   L"при построении прогнозов (если они не основаны на времени)?";
+			   this->QuestionLabel->Text = L"Р’РѕРїСЂРѕСЃ 9. РќР° СЃРєРѕР»СЊРєРѕ РїСЂРѕС†РµРЅС‚РѕРІ РґР°РЅРЅС‹С… РѕР±С‹С‡РЅРѕ РґРµР»СЏС‚ РІС‹Р±РѕСЂРєСѓ РІ РѕР±СѓС‡Р°СЋС‰РёР№ РЅР°Р±РѕСЂ "
+				   L"РїСЂРё РїРѕСЃС‚СЂРѕРµРЅРёРё РїСЂРѕРіРЅРѕР·РѕРІ (РµСЃР»Рё РѕРЅРё РЅРµ РѕСЃРЅРѕРІР°РЅС‹ РЅР° РІСЂРµРјРµРЅРё)?";
 			   //
 			   // AnswerScrollBar
 			   //
@@ -72,7 +77,7 @@ namespace LW23App {
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			   this->ValueLabel->Location = System::Drawing::Point(28, 210);
 			   this->ValueLabel->Name = L"ValueLabel";
-			   this->ValueLabel->Text = L"Ответ не выбран";
+			   this->ValueLabel->Text = L"РћС‚РІРµС‚ РЅРµ РІС‹Р±СЂР°РЅ";
 			   //
 			   // FinishButton
 			   //
@@ -81,26 +86,28 @@ namespace LW23App {
 			   this->FinishButton->MinimumSize = System::Drawing::Size(220, 46);
 			   this->FinishButton->Name = L"FinishButton";
 			   this->FinishButton->TabIndex = 2;
-			   this->FinishButton->Text = L"Завершить тест";
+			   this->FinishButton->Text = L"Р—Р°РІРµСЂС€РёС‚СЊ С‚РµСЃС‚";
 			   this->FinishButton->UseVisualStyleBackColor = true;
 			   this->FinishButton->Click += gcnew System::EventHandler(this, &Q9Form::FinishButton_Click);
 			   //
 			   // Q9Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(940, 620);
+			   this->ClientSize = System::Drawing::Size(940, 340);
 			   this->Controls->Add(this->FinishButton);
 			   this->Controls->Add(this->ValueLabel);
 			   this->Controls->Add(this->AnswerScrollBar);
 			   this->Controls->Add(this->QuestionLabel);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->AutoScroll = true;
+			   this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			   this->MaximizeBox = false;
 			   this->Name = L"Q9Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Вопрос 9";
+			   this->Text = L"Р’РѕРїСЂРѕСЃ 9";
 			   this->ResumeLayout(false);
 			   this->PerformLayout();
 		   }
@@ -112,28 +119,22 @@ namespace LW23App {
 		this->AnswerScrollBar->LargeChange = 1;
 		this->AnswerScrollBar->SmallChange = 1;
 		this->AnswerScrollBar->Value = 0;
-		this->ValueLabel->Text = L"Ответ не выбран";
+		this->ValueLabel->Text = L"РћС‚РІРµС‚ РЅРµ РІС‹Р±СЂР°РЅ";
 	}
 
 	private: System::Void AnswerScrollBar_ValueChanged(System::Object^ sender, System::EventArgs^ e) {
 		if (this->AnswerScrollBar->Value == 0) {
-			this->ValueLabel->Text = L"Ответ не выбран";
+			this->ValueLabel->Text = L"РћС‚РІРµС‚ РЅРµ РІС‹Р±СЂР°РЅ";
 		}
 		else {
-			this->ValueLabel->Text = L"Выбрано: " + Convert::ToString(this->AnswerScrollBar->Value) + L"%";
+			this->ValueLabel->Text = L"Р’С‹Р±СЂР°РЅРѕ: " + Convert::ToString(this->AnswerScrollBar->Value) + L"%";
 		}
 	}
 
-	private: System::Void Q9Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void FinishButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (TestHandler::Vopros9(this->AnswerScrollBar)) {
-			ResultForm^ res = gcnew ResultForm();
-			res->Owner = this->Owner;
-			res->Show();
-			this->Hide();
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
 	}
 	};

@@ -1,16 +1,18 @@
-#include "pch.h"
-#include <cstdlib>
-#include <ctime>
+п»ї#include "pch.h"
 
 #include "DLL_LWtest.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
+using namespace System::Collections::Generic;
+using namespace System::IO;
+using namespace System::Text;
 
 namespace LW3_DLL {
 void TestHandler::ResetTest() {
     n = 0;
-    mas = gcnew array<int>(9);
+    Array::Clear(mas, 0, QuestionCount);
+    Array::Clear(answers, 0, QuestionCount);
 }
 
 int TestHandler::GetCorrectCount() {
@@ -22,12 +24,92 @@ int TestHandler::GetQuestionScore(int index) {
     return mas[index];
 }
 
-// Вопрос 1: TextBox — термин Data mining
+int TestHandler::GetQuestionCount() {
+    return QuestionCount;
+}
+
+int TestHandler::GetPercent() {
+    return Convert::ToInt32(Math::Round(100.0 * n / QuestionCount));
+}
+
+int TestHandler::GetGrade() {
+    int percent = GetPercent();
+    if (percent >= 85) return 5;
+    if (percent >= 70) return 4;
+    if (percent >= 50) return 3;
+    return 2;
+}
+
+bool TestHandler::SaveAnswer(int index, String^ answer, bool correct) {
+    n -= mas[index];
+    mas[index] = correct ? 1 : 0;
+    n += mas[index];
+    answers[index] = answer;
+
+    MessageBox::Show(
+        correct ? L"Р’С‹ РѕС‚РІРµС‚РёР»Рё РїСЂР°РІРёР»СЊРЅРѕ!" : L"Р’С‹ РѕС‚РІРµС‚РёР»Рё РЅРµРїСЂР°РІРёР»СЊРЅРѕ!",
+        correct ? L"РџСЂР°РІРёР»СЊРЅС‹Р№ РѕС‚РІРµС‚" : L"РќРµРїСЂР°РІРёР»СЊРЅС‹Р№ РѕС‚РІРµС‚",
+        MessageBoxButtons::OK,
+        MessageBoxIcon::Information
+    );
+    return true;
+}
+
+String^ TestHandler::GetAnswerStatus(int index) {
+    if (answers[index] == nullptr) return L"РќРµС‚ РѕС‚РІРµС‚Р°";
+    return GetQuestionScore(index) == 1 ? L"Р’РµСЂРЅРѕ" : L"РќРµРІРµСЂРЅРѕ";
+}
+
+void TestHandler::OutputResults(DataGridView^ grid) {
+    grid->Rows->Clear();
+    for (int i = 0; i < QuestionCount; i++) {
+        String^ answer = answers[i] == nullptr ? L"вЂ”" : answers[i];
+        grid->Rows->Add(i + 1, answer, GetAnswerStatus(i));
+    }
+}
+
+void TestHandler::SaveResults(String^ path) {
+    StringBuilder^ report = gcnew StringBuilder();
+    report->AppendLine(L"Р РµР·СѓР»СЊС‚Р°С‚С‹ С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ");
+    report->AppendFormat(L"РџСЂР°РІРёР»СЊРЅС‹С… РѕС‚РІРµС‚РѕРІ: {0} РёР· {1}", n, QuestionCount)->AppendLine();
+    report->AppendFormat(L"Р’С‹РїРѕР»РЅРµРЅРёРµ: {0}% | РћС†РµРЅРєР°: {1}", GetPercent(), GetGrade())->AppendLine();
+    for (int i = 0; i < QuestionCount; i++) {
+        report->AppendLine()->AppendFormat(L"Р’РѕРїСЂРѕСЃ {0} вЂ” {1}", i + 1, GetAnswerStatus(i))->AppendLine();
+        report->AppendLine(answers[i]);
+    }
+    File::WriteAllText(path, report->ToString(), gcnew UTF8Encoding(true));
+}
+
+void TestHandler::LoadVopros4(ListBox^ box) {
+    box->Items->Clear();
+    box->Items->Add(ColdPath);
+    box->Items->Add(HotPath);
+    box->Items->Add(LambdaArchitecture);
+}
+
+void TestHandler::LoadVopros6(ComboBox^ box) {
+    box->Items->Clear();
+    box->Items->Add(L"IaaS (РРЅС„СЂР°СЃС‚СЂСѓРєС‚СѓСЂР° РєР°Рє СѓСЃР»СѓРіР°)");
+    box->Items->Add(L"PaaS (РџР»Р°С‚С„РѕСЂРјР° РєР°Рє СѓСЃР»СѓРіР°)");
+    box->Items->Add(L"SaaS (РџСЂРѕРіСЂР°РјРјРЅРѕРµ РѕР±РµСЃРїРµС‡РµРЅРёРµ РєР°Рє СѓСЃР»СѓРіР°)");
+    box->Items->Add(L"On-premises (Р›РѕРєР°Р»СЊРЅР°СЏ РёРЅС„СЂР°СЃС‚СЂСѓРєС‚СѓСЂР°)");
+}
+
+void TestHandler::LoadVopros7(CheckedListBox^ box) {
+    box->Items->Clear();
+    box->Items->Add(L"Р—Р°РґР°С‡Р° РєР»Р°СЃСЃРёС„РёРєР°С†РёРё РїСЂРµРґРїРѕР»Р°РіР°РµС‚ РґРёСЃРєСЂРµС‚РЅРѕРµ РјРЅРѕР¶РµСЃС‚РІРѕ РґРѕРїСѓСЃС‚РёРјС‹С… РјРµС‚РѕРє РєР»Р°СЃСЃРѕРІ");
+    box->Items->Add(L"Р—Р°РґР°С‡Р° СЂРµРіСЂРµСЃСЃРёРё РІСЃРµРіРґР° РІРѕР·РІСЂР°С‰Р°РµС‚ С‚РѕР»СЊРєРѕ Р±СѓР»РµРІРѕ Р·РЅР°С‡РµРЅРёРµ В«РґР°/РЅРµС‚В»");
+    box->Items->Add(L"Р“РёРїРµСЂРїР°СЂР°РјРµС‚СЂС‹ Р·Р°РґР°СЋС‚СЃСЏ РґРѕ РЅР°С‡Р°Р»Р° РїСЂРѕС†РµСЃСЃР° РѕР±СѓС‡РµРЅРёСЏ РјРѕРґРµР»Рё");
+    box->Items->Add(L"РџРµСЂРµРєСЂС‘СЃС‚РЅР°СЏ РїСЂРѕРІРµСЂРєР° РїРѕРјРѕРіР°РµС‚ РІС‹СЏРІР»СЏС‚СЊ Рё РїСЂРµРґРѕС‚РІСЂР°С‰Р°С‚СЊ РїРµСЂРµРѕР±СѓС‡РµРЅРёРµ РјРѕРґРµР»Рё");
+    box->Items->Add(L"РЈС‚РµС‡РєР° РґР°РЅРЅС‹С… РІРѕР·РЅРёРєР°РµС‚, РєРѕРіРґР° С‚РµСЃС‚РѕРІС‹Р№ РЅР°Р±РѕСЂ РїРѕР»РЅРѕСЃС‚СЊСЋ СѓРґР°Р»СЏРµС‚СЃСЏ РёР· РїСЂРѕРµРєС‚Р°");
+}
+
+// Р’РѕРїСЂРѕСЃ 1: TextBox вЂ” С‚РµСЂРјРёРЅ Data mining
 bool TestHandler::Vopros1(TextBox^ tb) {
     if (String::IsNullOrWhiteSpace(tb->Text)) {
         MessageBox::Show(
-            "Вы не ответили на вопрос!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РѕС‚РІРµС‚РёР»Рё РЅР° РІРѕРїСЂРѕСЃ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
@@ -35,105 +117,60 @@ bool TestHandler::Vopros1(TextBox^ tb) {
     }
 
     String^ answer = tb->Text->Trim();
-    if (answer->Equals("Data mining", StringComparison::OrdinalIgnoreCase)) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[0] = 1;
-    }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[0] = 0;
-    }
-
-    return true;
+    return SaveAnswer(0, answer, answer->Equals(L"Data mining", StringComparison::OrdinalIgnoreCase));
 }
 
-// Вопрос 2: RadioButton — автор и год термина Data mining (верный вариант — rb3)
+// Р’РѕРїСЂРѕСЃ 2: RadioButton вЂ” Р°РІС‚РѕСЂ Рё РіРѕРґ С‚РµСЂРјРёРЅР° Data mining (РІРµСЂРЅС‹Р№ РІР°СЂРёР°РЅС‚ вЂ” rb3)
 bool TestHandler::Vopros2(RadioButton^ rb1, RadioButton^ rb2, RadioButton^ rb3, RadioButton^ rb4) {
     if (!rb1->Checked && !rb2->Checked && !rb3->Checked && !rb4->Checked) {
         MessageBox::Show(
-            "Вы не ответили на вопрос!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РѕС‚РІРµС‚РёР»Рё РЅР° РІРѕРїСЂРѕСЃ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
         return false;
     }
 
-    if (rb3->Checked) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[1] = 1;
+    String^ answer = nullptr;
+    array<RadioButton^>^ options = {rb1, rb2, rb3, rb4};
+    for each (RadioButton^ option in options) {
+        if (option->Checked) {
+            answer = option->Text;
+            break;
+        }
     }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[1] = 0;
-    }
-
-    return true;
+    return SaveAnswer(1, answer, rb3->Checked);
 }
 
-// Вопрос 3: CheckBox — признаки больших вычислений (верные — cb1, cb2, cb4)
+// Р’РѕРїСЂРѕСЃ 3: CheckBox вЂ” РїСЂРёР·РЅР°РєРё Р±РѕР»СЊС€РёС… РІС‹С‡РёСЃР»РµРЅРёР№ (РІРµСЂРЅС‹Рµ вЂ” cb1, cb2, cb4)
 bool TestHandler::Vopros3(CheckBox^ cb1, CheckBox^ cb2, CheckBox^ cb3, CheckBox^ cb4) {
     if (!cb1->Checked && !cb2->Checked && !cb3->Checked && !cb4->Checked) {
         MessageBox::Show(
-            "Вы не ответили на вопрос!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РѕС‚РІРµС‚РёР»Рё РЅР° РІРѕРїСЂРѕСЃ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
         return false;
     }
 
-    if (cb1->Checked && cb2->Checked && !cb3->Checked && cb4->Checked) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[2] = 1;
+    List<String^>^ selected = gcnew List<String^>();
+    array<CheckBox^>^ options = {cb1, cb2, cb3, cb4};
+    for each (CheckBox^ option in options) {
+        if (option->Checked)
+            selected->Add(option->Text);
     }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[2] = 0;
-    }
-
-    return true;
+    bool correct = cb1->Checked && cb2->Checked && !cb3->Checked && cb4->Checked;
+    return SaveAnswer(2, String::Join(L"; ", selected->ToArray()), correct);
 }
 
-// Вспомогательный метод для переноса элемента между ListBox (для Вопроса 4)
+// Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РјРµС‚РѕРґ РґР»СЏ РїРµСЂРµРЅРѕСЃР° СЌР»РµРјРµРЅС‚Р° РјРµР¶РґСѓ ListBox (РґР»СЏ Р’РѕРїСЂРѕСЃР° 4)
 bool TestHandler::Peremeshenie(ListBox^ fromBox, ListBox^ toBox) {
     if (fromBox->SelectedIndex == -1) {
         MessageBox::Show(
-            "Выберите элемент!",
-            "Ошибка",
+            L"Р’С‹Р±РµСЂРёС‚Рµ СЌР»РµРјРµРЅС‚!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
@@ -146,52 +183,32 @@ bool TestHandler::Peremeshenie(ListBox^ fromBox, ListBox^ toBox) {
     return true;
 }
 
-// Вопрос 4: ListBox — сопоставление понятий и определений
+// Р’РѕРїСЂРѕСЃ 4: ListBox вЂ” СЃРѕРїРѕСЃС‚Р°РІР»РµРЅРёРµ РїРѕРЅСЏС‚РёР№ Рё РѕРїСЂРµРґРµР»РµРЅРёР№
 bool TestHandler::Vopros4(ListBox^ lbSource, ListBox^ lb1, ListBox^ lb2, ListBox^ lb3) {
     if ((lbSource->Items->Count != 0) ||
         (lb1->Items->Count == 0) ||
         (lb2->Items->Count == 0) ||
         (lb3->Items->Count == 0)) {
         MessageBox::Show(
-            "Вы не выполнили задание полностью!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РІС‹РїРѕР»РЅРёР»Рё Р·Р°РґР°РЅРёРµ РїРѕР»РЅРѕСЃС‚СЊСЋ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
         return false;
     }
 
-    bool ok1 = (lb1->Items[0]->ToString() ==
-        "Анализ потока событий почти в реальном времени для обнаружения аномалий и создания оповещений");
-    bool ok2 = (lb2->Items[0]->ToString() ==
-        "Долгосрочное хранение данных, оптимизированное по размеру и стоимости");
-    bool ok3 = (lb3->Items[0]->ToString() ==
-        "Архитектура обработки потоков данных с разделением на пакетный уровень и уровень ускорения");
+    bool ok1 = lb1->Items[0]->ToString() == HotPath;
+    bool ok2 = lb2->Items[0]->ToString() == ColdPath;
+    bool ok3 = lb3->Items[0]->ToString() == LambdaArchitecture;
 
-    if (ok1 && ok2 && ok3) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[3] = 1;
-    }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[3] = 0;
-    }
-
-    return true;
+    String^ answer = L"Р“РѕСЂСЏС‡РёР№ РїСѓС‚СЊ: " + lb1->Items[0]->ToString() + Environment::NewLine +
+        L"РҐРѕР»РѕРґРЅС‹Р№ РїСѓС‚СЊ: " + lb2->Items[0]->ToString() + Environment::NewLine +
+        L"Р›СЏРјР±РґР°-Р°СЂС…РёС‚РµРєС‚СѓСЂР°: " + lb3->Items[0]->ToString();
+    return SaveAnswer(3, answer, ok1 && ok2 && ok3);
 }
 
-// Вопрос 5: RadioButton + CheckBox — модель развёртывания и службы (rb2 + cb2, cb4)
+// Р’РѕРїСЂРѕСЃ 5: RadioButton + CheckBox вЂ” РјРѕРґРµР»СЊ СЂР°Р·РІС‘СЂС‚С‹РІР°РЅРёСЏ Рё СЃР»СѓР¶Р±С‹ (rb2 + cb2, cb4)
 bool TestHandler::Vopros5(
     RadioButton^ rb1, RadioButton^ rb2,
     CheckBox^ cb1, CheckBox^ cb2, CheckBox^ cb3, CheckBox^ cb4
@@ -199,78 +216,46 @@ bool TestHandler::Vopros5(
     if ((!rb1->Checked && !rb2->Checked) ||
         (!cb1->Checked && !cb2->Checked && !cb3->Checked && !cb4->Checked)) {
         MessageBox::Show(
-            "Вы не выполнили задание полностью!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РІС‹РїРѕР»РЅРёР»Рё Р·Р°РґР°РЅРёРµ РїРѕР»РЅРѕСЃС‚СЊСЋ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
         return false;
     }
 
-    if (rb2->Checked && !cb1->Checked && cb2->Checked && !cb3->Checked && cb4->Checked) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[4] = 1;
+    String^ model = rb1->Checked ? rb1->Text : rb2->Text;
+    List<String^>^ selected = gcnew List<String^>();
+    array<CheckBox^>^ options = {cb1, cb2, cb3, cb4};
+    for each (CheckBox^ option in options) {
+        if (option->Checked)
+            selected->Add(option->Text);
     }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[4] = 0;
-    }
-
-    return true;
+    bool correct = rb2->Checked && !cb1->Checked && cb2->Checked && !cb3->Checked && cb4->Checked;
+    return SaveAnswer(4, model + L"; " + String::Join(L"; ", selected->ToArray()), correct);
 }
 
-// Вопрос 6: ComboBox — модель PaaS (индекс 1)
+// Р’РѕРїСЂРѕСЃ 6: ComboBox вЂ” РјРѕРґРµР»СЊ PaaS (РёРЅРґРµРєСЃ 1)
 bool TestHandler::Vopros6(ComboBox^ cb) {
     if (cb->SelectedIndex == -1) {
         MessageBox::Show(
-            "Вы не ответили на вопрос!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РѕС‚РІРµС‚РёР»Рё РЅР° РІРѕРїСЂРѕСЃ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
         return false;
     }
 
-    if (cb->SelectedIndex == 1) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[5] = 1;
-    }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[5] = 0;
-    }
-
-    return true;
+    return SaveAnswer(5, cb->SelectedItem->ToString(), cb->SelectedIndex == 1);
 }
 
-// Вопрос 7: CheckedListBox — верные утверждения (индексы 0, 2, 3)
+// Р’РѕРїСЂРѕСЃ 7: CheckedListBox вЂ” РІРµСЂРЅС‹Рµ СѓС‚РІРµСЂР¶РґРµРЅРёСЏ (РёРЅРґРµРєСЃС‹ 0, 2, 3)
 bool TestHandler::Vopros7(CheckedListBox^ clb) {
     if (clb->CheckedItems->Count == 0) {
         MessageBox::Show(
-            "Вы не ответили на вопрос!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РѕС‚РІРµС‚РёР»Рё РЅР° РІРѕРїСЂРѕСЃ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
@@ -283,96 +268,39 @@ bool TestHandler::Vopros7(CheckedListBox^ clb) {
         clb->CheckedIndices->Contains(2) &&
         clb->CheckedIndices->Contains(3);
 
-    if (isCorrect) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[6] = 1;
-    }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[6] = 0;
-    }
-
-    return true;
+    List<String^>^ selected = gcnew List<String^>();
+    for each (Object^ item in clb->CheckedItems)
+        selected->Add(item->ToString());
+    return SaveAnswer(6, String::Join(L"; ", selected->ToArray()), isCorrect);
 }
 
-// Вопрос 8: TrackBar — расстояние между регионами Azure при репликации (480 км)
+// Р’РѕРїСЂРѕСЃ 8: TrackBar вЂ” СЂР°СЃСЃС‚РѕСЏРЅРёРµ РјРµР¶РґСѓ СЂРµРіРёРѕРЅР°РјРё Azure РїСЂРё СЂРµРїР»РёРєР°С†РёРё (480 РєРј)
 bool TestHandler::Vopros8(TrackBar^ tb) {
     if (tb->Value == 0) {
         MessageBox::Show(
-            "Вы не ответили на вопрос!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РѕС‚РІРµС‚РёР»Рё РЅР° РІРѕРїСЂРѕСЃ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
         return false;
     }
 
-    if (tb->Value == 480) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[7] = 1;
-    }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[7] = 0;
-    }
-
-    return true;
+    return SaveAnswer(7, Convert::ToString(tb->Value) + L" РєРј", tb->Value == 480);
 }
 
-// Вопрос 9: HScrollBar — доля обучающей выборки (80%)
+// Р’РѕРїСЂРѕСЃ 9: HScrollBar вЂ” РґРѕР»СЏ РѕР±СѓС‡Р°СЋС‰РµР№ РІС‹Р±РѕСЂРєРё (80%)
 bool TestHandler::Vopros9(HScrollBar^ sb) {
     if (sb->Value == 0) {
         MessageBox::Show(
-            "Вы не ответили на вопрос!",
-            "Ошибка",
+            L"Р’С‹ РЅРµ РѕС‚РІРµС‚РёР»Рё РЅР° РІРѕРїСЂРѕСЃ!",
+            L"РћС€РёР±РєР°",
             MessageBoxButtons::OK,
             MessageBoxIcon::Information
         );
         return false;
     }
 
-    if (sb->Value == 80) {
-        MessageBox::Show(
-            "Вы ответили правильно!",
-            "Правильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        n = n + 1;
-        mas[8] = 1;
-    }
-    else {
-        MessageBox::Show(
-            "Вы ответили неправильно!",
-            "Неправильный ответ!",
-            MessageBoxButtons::OK,
-            MessageBoxIcon::Information
-        );
-        mas[8] = 0;
-    }
-
-    return true;
+    return SaveAnswer(8, Convert::ToString(sb->Value) + L"%", sb->Value == 80);
 }
 }

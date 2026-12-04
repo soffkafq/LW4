@@ -1,6 +1,6 @@
-#pragma once
+п»ї#pragma once
 
-#include "Q7Form.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,8 +19,12 @@ namespace LW23App {
 		Q6Form(void)
 		{
 			InitializeComponent();
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->QuestionLabel, 14.5F);
+			FormStyle::StyleButton(this->NextButton, true);
+			this->AcceptButton = this->NextButton;
 			this->Load += gcnew System::EventHandler(this, &Q6Form::Q6Form_Load);
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &Q6Form::Q6Form_FormClosed);
+
 		}
 
 	protected:
@@ -52,8 +56,8 @@ namespace LW23App {
 			   this->QuestionLabel->MaximumSize = System::Drawing::Size(880, 0);
 			   this->QuestionLabel->Name = L"QuestionLabel";
 			   this->QuestionLabel->TabIndex = 0;
-			   this->QuestionLabel->Text = L"Вопрос 6. Какая модель облачных служб предоставляет среду для сборки, тестирования "
-				   L"и развёртывания приложений без управления базовой инфраструктурой?";
+			   this->QuestionLabel->Text = L"Р’РѕРїСЂРѕСЃ 6. РљР°РєР°СЏ РјРѕРґРµР»СЊ РѕР±Р»Р°С‡РЅС‹С… СЃР»СѓР¶Р± РїСЂРµРґРѕСЃС‚Р°РІР»СЏРµС‚ СЃСЂРµРґСѓ РґР»СЏ СЃР±РѕСЂРєРё, С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ "
+				   L"Рё СЂР°Р·РІС‘СЂС‚С‹РІР°РЅРёСЏ РїСЂРёР»РѕР¶РµРЅРёР№ Р±РµР· СѓРїСЂР°РІР»РµРЅРёСЏ Р±Р°Р·РѕРІРѕР№ РёРЅС„СЂР°СЃС‚СЂСѓРєС‚СѓСЂРѕР№?";
 			   //
 			   // AnswerComboBox
 			   //
@@ -70,48 +74,40 @@ namespace LW23App {
 			   this->NextButton->MinimumSize = System::Drawing::Size(180, 46);
 			   this->NextButton->Name = L"NextButton";
 			   this->NextButton->TabIndex = 2;
-			   this->NextButton->Text = L"Далее";
+			   this->NextButton->Text = L"Р”Р°Р»РµРµ";
 			   this->NextButton->UseVisualStyleBackColor = true;
 			   this->NextButton->Click += gcnew System::EventHandler(this, &Q6Form::NextButton_Click);
 			   //
 			   // Q6Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(940, 620);
+			   this->ClientSize = System::Drawing::Size(940, 300);
 			   this->Controls->Add(this->NextButton);
 			   this->Controls->Add(this->AnswerComboBox);
 			   this->Controls->Add(this->QuestionLabel);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->AutoScroll = true;
+			   this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			   this->MaximizeBox = false;
 			   this->Name = L"Q6Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Вопрос 6";
+			   this->Text = L"Р’РѕРїСЂРѕСЃ 6";
 			   this->ResumeLayout(false);
 			   this->PerformLayout();
 		   }
 #pragma endregion
 
 	private: System::Void Q6Form_Load(System::Object^ sender, System::EventArgs^ e) {
-		this->AnswerComboBox->Items->Clear();
-		this->AnswerComboBox->Items->Add(L"IaaS (Инфраструктура как услуга)");
-		this->AnswerComboBox->Items->Add(L"PaaS (Платформа как услуга)");
-		this->AnswerComboBox->Items->Add(L"SaaS (Программное обеспечение как услуга)");
-		this->AnswerComboBox->Items->Add(L"On-premises (Локальная инфраструктура)");
+		TestHandler::LoadVopros6(this->AnswerComboBox);
 	}
 
-	private: System::Void Q6Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void NextButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (TestHandler::Vopros6(this->AnswerComboBox)) {
-			Q7Form^ next = gcnew Q7Form();
-			next->Owner = this->Owner;
-			next->Show();
-			this->Hide();
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
 	}
 	};

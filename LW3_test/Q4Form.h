@@ -1,6 +1,6 @@
-#pragma once
+п»ї#pragma once
 
-#include "Q5Form.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,8 +19,19 @@ namespace LW23App {
 		Q4Form(void)
 		{
 			InitializeComponent();
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->QuestionLabel, 14.5F);
+			FormStyle::StyleButton(this->NextButton, true);
+			this->AcceptButton = this->NextButton;
+			FormStyle::Heading(this->lbl1, 11.5F);
+			FormStyle::Heading(this->lbl2, 11.5F);
+			FormStyle::Heading(this->lbl3, 11.5F);
+			this->lbSource->HorizontalScrollbar = true;
+			this->lb1->HorizontalScrollbar = true;
+			this->lb2->HorizontalScrollbar = true;
+			this->lb3->HorizontalScrollbar = true;
 			this->Load += gcnew System::EventHandler(this, &Q4Form::Q4Form_Load);
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &Q4Form::Q4Form_FormClosed);
+
 		}
 
 	protected:
@@ -70,7 +81,7 @@ namespace LW23App {
 			   this->QuestionLabel->MaximumSize = System::Drawing::Size(920, 0);
 			   this->QuestionLabel->Name = L"QuestionLabel";
 			   this->QuestionLabel->TabIndex = 0;
-			   this->QuestionLabel->Text = L"Вопрос 4. Сопоставьте понятия с их определениями (перенесите строки из верхнего списка):";
+			   this->QuestionLabel->Text = L"Р’РѕРїСЂРѕСЃ 4. РЎРѕРїРѕСЃС‚Р°РІСЊС‚Рµ РїРѕРЅСЏС‚РёСЏ СЃ РёС… РѕРїСЂРµРґРµР»РµРЅРёСЏРјРё (РїРµСЂРµРЅРµСЃРёС‚Рµ СЃС‚СЂРѕРєРё РёР· РІРµСЂС…РЅРµРіРѕ СЃРїРёСЃРєР°):";
 			   //
 			   // lbSource
 			   //
@@ -88,7 +99,7 @@ namespace LW23App {
 			   this->btnMove1->MinimumSize = System::Drawing::Size(280, 42);
 			   this->btnMove1->Name = L"btnMove1";
 			   this->btnMove1->TabIndex = 2;
-			   this->btnMove1->Text = L"В Горячий путь";
+			   this->btnMove1->Text = L"Р’ Р“РѕСЂСЏС‡РёР№ РїСѓС‚СЊ";
 			   this->btnMove1->UseVisualStyleBackColor = true;
 			   this->btnMove1->Click += gcnew System::EventHandler(this, &Q4Form::btnMove1_Click);
 			   //
@@ -99,7 +110,7 @@ namespace LW23App {
 			   this->btnMove2->MinimumSize = System::Drawing::Size(280, 42);
 			   this->btnMove2->Name = L"btnMove2";
 			   this->btnMove2->TabIndex = 3;
-			   this->btnMove2->Text = L"В Холодный путь";
+			   this->btnMove2->Text = L"Р’ РҐРѕР»РѕРґРЅС‹Р№ РїСѓС‚СЊ";
 			   this->btnMove2->UseVisualStyleBackColor = true;
 			   this->btnMove2->Click += gcnew System::EventHandler(this, &Q4Form::btnMove2_Click);
 			   //
@@ -110,7 +121,7 @@ namespace LW23App {
 			   this->btnMove3->MinimumSize = System::Drawing::Size(320, 42);
 			   this->btnMove3->Name = L"btnMove3";
 			   this->btnMove3->TabIndex = 4;
-			   this->btnMove3->Text = L"В Лямбда-архитектуру";
+			   this->btnMove3->Text = L"Р’ Р›СЏРјР±РґР°-Р°СЂС…РёС‚РµРєС‚СѓСЂСѓ";
 			   this->btnMove3->UseVisualStyleBackColor = true;
 			   this->btnMove3->Click += gcnew System::EventHandler(this, &Q4Form::btnMove3_Click);
 			   //
@@ -119,7 +130,7 @@ namespace LW23App {
 			   this->lbl1->AutoSize = true;
 			   this->lbl1->Location = System::Drawing::Point(24, 268);
 			   this->lbl1->Name = L"lbl1";
-			   this->lbl1->Text = L"Горячий путь";
+			   this->lbl1->Text = L"Р“РѕСЂСЏС‡РёР№ РїСѓС‚СЊ";
 			   //
 			   // lb1
 			   //
@@ -135,7 +146,7 @@ namespace LW23App {
 			   this->lbl2->AutoSize = true;
 			   this->lbl2->Location = System::Drawing::Point(24, 358);
 			   this->lbl2->Name = L"lbl2";
-			   this->lbl2->Text = L"Холодный путь";
+			   this->lbl2->Text = L"РҐРѕР»РѕРґРЅС‹Р№ РїСѓС‚СЊ";
 			   //
 			   // lb2
 			   //
@@ -151,7 +162,7 @@ namespace LW23App {
 			   this->lbl3->AutoSize = true;
 			   this->lbl3->Location = System::Drawing::Point(24, 448);
 			   this->lbl3->Name = L"lbl3";
-			   this->lbl3->Text = L"Лямбда-архитектура";
+			   this->lbl3->Text = L"Р›СЏРјР±РґР°-Р°СЂС…РёС‚РµРєС‚СѓСЂР°";
 			   //
 			   // lb3
 			   //
@@ -169,14 +180,14 @@ namespace LW23App {
 			   this->NextButton->MinimumSize = System::Drawing::Size(180, 46);
 			   this->NextButton->Name = L"NextButton";
 			   this->NextButton->TabIndex = 8;
-			   this->NextButton->Text = L"Далее";
+			   this->NextButton->Text = L"Р”Р°Р»РµРµ";
 			   this->NextButton->UseVisualStyleBackColor = true;
 			   this->NextButton->Click += gcnew System::EventHandler(this, &Q4Form::NextButton_Click);
 			   //
 			   // Q4Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
 			   this->ClientSize = System::Drawing::Size(980, 620);
 			   this->Controls->Add(this->NextButton);
@@ -193,24 +204,19 @@ namespace LW23App {
 			   this->Controls->Add(this->QuestionLabel);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->AutoScroll = true;
+			   this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			   this->MaximizeBox = false;
 			   this->Name = L"Q4Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Вопрос 4";
+			   this->Text = L"Р’РѕРїСЂРѕСЃ 4";
 			   this->ResumeLayout(false);
 			   this->PerformLayout();
 		   }
 #pragma endregion
 
 	private: System::Void Q4Form_Load(System::Object^ sender, System::EventArgs^ e) {
-		array<String^>^ items = gcnew array<String^>(3);
-		items[0] = L"Долгосрочное хранение данных, оптимизированное по размеру и стоимости";
-		items[1] = L"Анализ потока событий почти в реальном времени для обнаружения аномалий и создания оповещений";
-		items[2] = L"Архитектура обработки потоков данных с разделением на пакетный уровень и уровень ускорения";
-		this->lbSource->Items->Clear();
-		for (int i = 0; i < 3; i++) {
-			this->lbSource->Items->Add(items[i]);
-		}
+		TestHandler::LoadVopros4(this->lbSource);
 	}
 
 	private: System::Void btnMove1_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -225,16 +231,10 @@ namespace LW23App {
 		TestHandler::Peremeshenie(this->lbSource, this->lb3);
 	}
 
-	private: System::Void Q4Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void NextButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (TestHandler::Vopros4(this->lbSource, this->lb1, this->lb2, this->lb3)) {
-			Q5Form^ next = gcnew Q5Form();
-			next->Owner = this->Owner;
-			next->Show();
-			this->Hide();
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
 	}
 	};

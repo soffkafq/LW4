@@ -1,149 +1,143 @@
-#pragma once
+ï»¿#pragma once
+
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
 namespace LW23App {
 
 	using namespace System;
-	using namespace System::ComponentModel;
-	using namespace System::Collections;
-	using namespace System::Windows::Forms;
-	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace System::Windows::Forms;
 
-	public ref class ResultForm : public System::Windows::Forms::Form
+	public ref class ResultForm : public Form
 	{
 	public:
-		ResultForm(void)
+		ResultForm()
 		{
 			InitializeComponent();
-			this->Load += gcnew System::EventHandler(this, &ResultForm::ResultForm_Load);
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &ResultForm::ResultForm_FormClosed);
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->TitleLabel, 19.0F);
+			FormStyle::Note(this->ScoreLabel);
+			FormStyle::StyleButton(this->SaveButton, true);
 		}
 
-	protected:
-		~ResultForm()
-		{
-			if (components)
-			{
-				delete components;
-			}
-		}
-
-	private: System::Windows::Forms::Label^ TitleLabel;
-	private: System::Windows::Forms::Label^ ScoreLabel;
-	private: System::Windows::Forms::Label^ PercentLabel;
-	private: System::Windows::Forms::Label^ GradeLabel;
-	private: System::Windows::Forms::Button^ ExitTestButton;
-	private: System::ComponentModel::Container^ components;
+	private:
+		Label^ TitleLabel;
+		Label^ ScoreLabel;
+		DataGridView^ ResultsGrid;
+		Button^ SaveButton;
+		Button^ ExitTestButton;
 
 #pragma region Windows Form Designer generated code
-		   void InitializeComponent(void)
-		   {
-			   this->TitleLabel = (gcnew System::Windows::Forms::Label());
-			   this->ScoreLabel = (gcnew System::Windows::Forms::Label());
-			   this->PercentLabel = (gcnew System::Windows::Forms::Label());
-			   this->GradeLabel = (gcnew System::Windows::Forms::Label());
-			   this->ExitTestButton = (gcnew System::Windows::Forms::Button());
-			   this->SuspendLayout();
-			   //
-			   // TitleLabel
-			   //
-			   this->TitleLabel->AutoSize = true;
-			   this->TitleLabel->Font = (gcnew System::Drawing::Font(L"Times New Roman", 16, System::Drawing::FontStyle::Bold,
-				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->TitleLabel->Location = System::Drawing::Point(28, 28);
-			   this->TitleLabel->MaximumSize = System::Drawing::Size(880, 0);
-			   this->TitleLabel->Name = L"TitleLabel";
-			   this->TitleLabel->TabIndex = 0;
-			   this->TitleLabel->Text = L"Ðåçóëüòàòû òåñòèðîâàíèÿ";
-			   //
-			   // ScoreLabel
-			   //
-			   this->ScoreLabel->AutoSize = true;
-			   this->ScoreLabel->Location = System::Drawing::Point(28, 105);
-			   this->ScoreLabel->MaximumSize = System::Drawing::Size(880, 0);
-			   this->ScoreLabel->Name = L"ScoreLabel";
-			   this->ScoreLabel->TabIndex = 1;
-			   this->ScoreLabel->Text = L"Ïðàâèëüíûõ îòâåòîâ: 0 èç 9";
-			   //
-			   // PercentLabel
-			   //
-			   this->PercentLabel->AutoSize = true;
-			   this->PercentLabel->Location = System::Drawing::Point(28, 160);
-			   this->PercentLabel->MaximumSize = System::Drawing::Size(880, 0);
-			   this->PercentLabel->Name = L"PercentLabel";
-			   this->PercentLabel->TabIndex = 2;
-			   this->PercentLabel->Text = L"Ïðîöåíò âûïîëíåíèÿ: 0%";
-			   //
-			   // GradeLabel
-			   //
-			   this->GradeLabel->AutoSize = true;
-			   this->GradeLabel->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Bold,
-				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->GradeLabel->Location = System::Drawing::Point(28, 215);
-			   this->GradeLabel->MaximumSize = System::Drawing::Size(880, 0);
-			   this->GradeLabel->Name = L"GradeLabel";
-			   this->GradeLabel->TabIndex = 3;
-			   this->GradeLabel->Text = L"Îöåíêà: —";
-			   //
-			   // ExitTestButton
-			   //
-			   this->ExitTestButton->AutoSize = true;
-			   this->ExitTestButton->Location = System::Drawing::Point(28, 295);
-			   this->ExitTestButton->MinimumSize = System::Drawing::Size(240, 48);
-			   this->ExitTestButton->Name = L"ExitTestButton";
-			   this->ExitTestButton->TabIndex = 4;
-			   this->ExitTestButton->Text = L"Âûéòè èç òåñòà";
-			   this->ExitTestButton->UseVisualStyleBackColor = true;
-			   this->ExitTestButton->Click += gcnew System::EventHandler(this, &ResultForm::ExitTestButton_Click);
-			   //
-			   // ResultForm
-			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(940, 620);
-			   this->Controls->Add(this->ExitTestButton);
-			   this->Controls->Add(this->GradeLabel);
-			   this->Controls->Add(this->PercentLabel);
-			   this->Controls->Add(this->ScoreLabel);
-			   this->Controls->Add(this->TitleLabel);
-			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
-				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
-			   this->Name = L"ResultForm";
-			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Èòîã òåñòèðîâàíèÿ";
-			   this->ResumeLayout(false);
-			   this->PerformLayout();
-		   }
+		void InitializeComponent(void)
+		{
+			this->TitleLabel = gcnew Label();
+			this->ScoreLabel = gcnew Label();
+			this->ResultsGrid = gcnew DataGridView();
+			this->SaveButton = gcnew Button();
+			this->ExitTestButton = gcnew Button();
+			this->SuspendLayout();
+
+			this->TitleLabel->AutoSize = true;
+			this->TitleLabel->Location = Point(28, 20);
+			this->TitleLabel->Text = L"Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ Ñ‚ÐµÑÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ";
+
+			this->ScoreLabel->AutoSize = true;
+			this->ScoreLabel->Location = Point(28, 68);
+
+			this->ResultsGrid->Location = Point(28, 106);
+			this->ResultsGrid->Size = Drawing::Size(884, 424);
+			this->ResultsGrid->Anchor = AnchorStyles::Top | AnchorStyles::Bottom | AnchorStyles::Left | AnchorStyles::Right;
+			this->ResultsGrid->AllowUserToAddRows = false;
+			this->ResultsGrid->AllowUserToDeleteRows = false;
+			this->ResultsGrid->ReadOnly = true;
+			this->ResultsGrid->RowHeadersVisible = false;
+			this->ResultsGrid->EnableHeadersVisualStyles = false;
+			this->ResultsGrid->ColumnHeadersDefaultCellStyle->BackColor = Color::FromArgb(23, 65, 108);
+			this->ResultsGrid->ColumnHeadersDefaultCellStyle->ForeColor = Color::White;
+			this->ResultsGrid->ColumnHeadersDefaultCellStyle->Font = gcnew Drawing::Font(L"Segoe UI", 11.5F, FontStyle::Bold);
+			this->ResultsGrid->ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->ResultsGrid->AutoSizeRowsMode = DataGridViewAutoSizeRowsMode::AllCells;
+			this->ResultsGrid->DefaultCellStyle->WrapMode = DataGridViewTriState::True;
+			this->ResultsGrid->DefaultCellStyle->Padding = System::Windows::Forms::Padding(7, 5, 7, 5);
+			this->ResultsGrid->SelectionMode = DataGridViewSelectionMode::FullRowSelect;
+			this->ResultsGrid->MultiSelect = false;
+			this->ResultsGrid->Columns->Add(L"Question", L"Ð’Ð¾Ð¿Ñ€Ð¾Ñ");
+			this->ResultsGrid->Columns->Add(L"Answer", L"Ð’Ð°Ñˆ Ð¾Ñ‚Ð²ÐµÑ‚");
+			this->ResultsGrid->Columns->Add(L"Status", L"Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚");
+			this->ResultsGrid->Columns[0]->Width = 88;
+			this->ResultsGrid->Columns[0]->DefaultCellStyle->Alignment = DataGridViewContentAlignment::MiddleCenter;
+			this->ResultsGrid->Columns[1]->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
+			this->ResultsGrid->Columns[2]->Width = 122;
+			for each (DataGridViewColumn^ column in this->ResultsGrid->Columns)
+				column->SortMode = DataGridViewColumnSortMode::NotSortable;
+
+			this->SaveButton->Text = L"Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð² TXT";
+			this->SaveButton->Location = Point(28, 550);
+			this->SaveButton->Size = Drawing::Size(192, 44);
+			this->SaveButton->Anchor = AnchorStyles::Bottom | AnchorStyles::Left;
+			this->SaveButton->Click += gcnew EventHandler(this, &ResultForm::SaveButton_Click);
+
+			this->ExitTestButton->Text = L"Ðš Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸ÑŽ Ñ‚ÐµÑÑ‚Ð°";
+			this->ExitTestButton->Location = Point(234, 550);
+			this->ExitTestButton->Size = Drawing::Size(192, 44);
+			this->ExitTestButton->Anchor = AnchorStyles::Bottom | AnchorStyles::Left;
+			this->ExitTestButton->DialogResult = System::Windows::Forms::DialogResult::Cancel;
+			this->CancelButton = this->ExitTestButton;
+
+			this->AutoScaleDimensions = SizeF(96, 96);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
+			this->ClientSize = Drawing::Size(940, 620);
+			this->MinimumSize = Drawing::Size(690, 440);
+			this->StartPosition = FormStartPosition::CenterScreen;
+			this->Text = L"Ð˜Ñ‚Ð¾Ð³Ð¸ Ñ‚ÐµÑÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ";
+			this->Controls->Add(this->TitleLabel);
+			this->Controls->Add(this->ScoreLabel);
+			this->Controls->Add(this->ResultsGrid);
+			this->Controls->Add(this->SaveButton);
+			this->Controls->Add(this->ExitTestButton);
+			this->Load += gcnew EventHandler(this, &ResultForm::ResultForm_Load);
+			this->ResumeLayout(false);
+			this->PerformLayout();
+		}
 #pragma endregion
 
-	private: System::Void ResultForm_Load(System::Object^ sender, System::EventArgs^ e) {
-		int total = 9;
-		int correct = TestHandler::GetCorrectCount();
-		double percent = Math::Round(Convert::ToDouble(correct) / total * 100);
+		System::Void ResultForm_Load(Object^ sender, EventArgs^ e)
+		{
+			this->ScoreLabel->Text = String::Format(
+				L"ÐŸÑ€Ð°Ð²Ð¸Ð»ÑŒÐ½Ñ‹Ñ… Ð¾Ñ‚Ð²ÐµÑ‚Ð¾Ð²: {0} Ð¸Ð· {1}     Ð’Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¸Ðµ: {2}%     ÐžÑ†ÐµÐ½ÐºÐ°: {3}",
+				TestHandler::GetCorrectCount(), TestHandler::GetQuestionCount(),
+				TestHandler::GetPercent(), TestHandler::GetGrade());
 
-		int grade = 2;
-		if (percent >= 85) grade = 5;
-		else if (percent >= 70) grade = 4;
-		else if (percent >= 50) grade = 3;
-
-		this->ScoreLabel->Text = L"Ïðàâèëüíûõ îòâåòîâ: " + Convert::ToString(correct) + L" èç " + Convert::ToString(total);
-		this->PercentLabel->Text = L"Ïðîöåíò âûïîëíåíèÿ: " + Convert::ToString(percent) + L"%";
-		this->GradeLabel->Text = L"Îöåíêà: " + Convert::ToString(grade);
-	}
-
-	private: System::Void ExitTestButton_Click(System::Object^ sender, System::EventArgs^ e) {
-		if (this->Owner != nullptr) {
-			this->Owner->Show();
+			TestHandler::OutputResults(this->ResultsGrid);
+			for (int i = 0; i < this->ResultsGrid->Rows->Count; i++) {
+				DataGridViewCell^ status = this->ResultsGrid->Rows[i]->Cells[2];
+				bool correct = TestHandler::GetQuestionScore(i) == 1;
+				status->Style->ForeColor = correct ? Color::FromArgb(24, 103, 66) : Color::FromArgb(154, 44, 44);
+				status->Style->BackColor = correct ? Color::FromArgb(224, 245, 232) : Color::FromArgb(253, 233, 232);
+			}
+			this->ResultsGrid->ClearSelection();
 		}
-		this->Close();
-	}
 
-	private: System::Void ResultForm_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
+		System::Void SaveButton_Click(Object^ sender, EventArgs^ e)
+		{
+			SaveFileDialog dialog;
+			dialog.Filter = L"Ð¢ÐµÐºÑÑ‚Ð¾Ð²Ñ‹Ðµ Ñ„Ð°Ð¹Ð»Ñ‹ (*.txt)|*.txt";
+			dialog.DefaultExt = L"txt";
+			dialog.FileName = L"Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ Ñ‚ÐµÑÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ.txt";
+
+			if (dialog.ShowDialog(this) != System::Windows::Forms::DialogResult::OK)
+				return;
+
+			try {
+				TestHandler::SaveResults(dialog.FileName);
+				MessageBox::Show(this, L"Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ñ‹.", this->Text, MessageBoxButtons::OK, MessageBoxIcon::Information);
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show(this, L"ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹.\n" + ex->Message, this->Text,
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
 	};
 }

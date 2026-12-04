@@ -1,6 +1,6 @@
-#pragma once
+ï»¿#pragma once
 
-#include "Q6Form.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,7 +19,13 @@ namespace LW23App {
 		Q5Form(void)
 		{
 			InitializeComponent();
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &Q5Form::Q5Form_FormClosed);
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->QuestionLabel, 14.5F);
+			FormStyle::StyleButton(this->NextButton, true);
+			this->AcceptButton = this->NextButton;
+			FormStyle::Heading(this->ModelLabel, 11.5F);
+			FormStyle::Heading(this->ServicesLabel, 11.5F);
+
 		}
 
 	protected:
@@ -65,16 +71,16 @@ namespace LW23App {
 			   this->QuestionLabel->MaximumSize = System::Drawing::Size(880, 0);
 			   this->QuestionLabel->Name = L"QuestionLabel";
 			   this->QuestionLabel->TabIndex = 0;
-			   this->QuestionLabel->Text = L"Âîïðîñ 5. Âûáåðèòå ìîäåëü îáëà÷íîãî ðàçâ¸ðòûâàíèÿ è èñïîëüçóåìûå ñëóæáû:";
+			   this->QuestionLabel->Text = L"Ð’Ð¾Ð¿Ñ€Ð¾Ñ 5. Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð¼Ð¾Ð´ÐµÐ»ÑŒ Ð¾Ð±Ð»Ð°Ñ‡Ð½Ð¾Ð³Ð¾ Ñ€Ð°Ð·Ð²Ñ‘Ñ€Ñ‚Ñ‹Ð²Ð°Ð½Ð¸Ñ Ð¸ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐµÐ¼Ñ‹Ðµ ÑÐ»ÑƒÐ¶Ð±Ñ‹:";
 			   //
 			   // ModelLabel
 			   //
 			   this->ModelLabel->AutoSize = true;
 			   this->ModelLabel->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Bold,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->ModelLabel->Location = System::Drawing::Point(36, 72);
+			   this->ModelLabel->Location = System::Drawing::Point(36, 82);
 			   this->ModelLabel->Name = L"ModelLabel";
-			   this->ModelLabel->Text = L"Ìîäåëü ðàçâ¸ðòûâàíèÿ:";
+			   this->ModelLabel->Text = L"ÐœÐ¾Ð´ÐµÐ»ÑŒ Ñ€Ð°Ð·Ð²Ñ‘Ñ€Ñ‚Ñ‹Ð²Ð°Ð½Ð¸Ñ:";
 			   //
 			   // rb1
 			   //
@@ -83,7 +89,7 @@ namespace LW23App {
 			   this->rb1->MaximumSize = System::Drawing::Size(820, 0);
 			   this->rb1->Name = L"rb1";
 			   this->rb1->TabIndex = 1;
-			   this->rb1->Text = L"Îáùåäîñòóïíîå îáëàêî";
+			   this->rb1->Text = L"ÐžÐ±Ñ‰ÐµÐ´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð¾Ðµ Ð¾Ð±Ð»Ð°ÐºÐ¾";
 			   //
 			   // rb2
 			   //
@@ -92,7 +98,7 @@ namespace LW23App {
 			   this->rb2->MaximumSize = System::Drawing::Size(820, 0);
 			   this->rb2->Name = L"rb2";
 			   this->rb2->TabIndex = 2;
-			   this->rb2->Text = L"Ãèáðèäíîå îáëàêî";
+			   this->rb2->Text = L"Ð“Ð¸Ð±Ñ€Ð¸Ð´Ð½Ð¾Ðµ Ð¾Ð±Ð»Ð°ÐºÐ¾";
 			   //
 			   // ServicesLabel
 			   //
@@ -101,7 +107,7 @@ namespace LW23App {
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			   this->ServicesLabel->Location = System::Drawing::Point(36, 212);
 			   this->ServicesLabel->Name = L"ServicesLabel";
-			   this->ServicesLabel->Text = L"Ñëóæáû:";
+			   this->ServicesLabel->Text = L"Ð¡Ð»ÑƒÐ¶Ð±Ñ‹:";
 			   //
 			   // cb1
 			   //
@@ -110,7 +116,7 @@ namespace LW23App {
 			   this->cb1->MaximumSize = System::Drawing::Size(820, 0);
 			   this->cb1->Name = L"cb1";
 			   this->cb1->TabIndex = 3;
-			   this->cb1->Text = L"Âû÷èñëèòåëüíûå ðåñóðñû";
+			   this->cb1->Text = L"Ð’Ñ‹Ñ‡Ð¸ÑÐ»Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ðµ Ñ€ÐµÑÑƒÑ€ÑÑ‹";
 			   //
 			   // cb2
 			   //
@@ -119,7 +125,7 @@ namespace LW23App {
 			   this->cb2->MaximumSize = System::Drawing::Size(820, 0);
 			   this->cb2->Name = L"cb2";
 			   this->cb2->TabIndex = 4;
-			   this->cb2->Text = L"Õðàíèëèùå";
+			   this->cb2->Text = L"Ð¥Ñ€Ð°Ð½Ð¸Ð»Ð¸Ñ‰Ðµ";
 			   //
 			   // cb3
 			   //
@@ -128,7 +134,7 @@ namespace LW23App {
 			   this->cb3->MaximumSize = System::Drawing::Size(820, 0);
 			   this->cb3->Name = L"cb3";
 			   this->cb3->TabIndex = 5;
-			   this->cb3->Text = L"Ñåòü";
+			   this->cb3->Text = L"Ð¡ÐµÑ‚ÑŒ";
 			   //
 			   // cb4
 			   //
@@ -137,7 +143,7 @@ namespace LW23App {
 			   this->cb4->MaximumSize = System::Drawing::Size(820, 0);
 			   this->cb4->Name = L"cb4";
 			   this->cb4->TabIndex = 6;
-			   this->cb4->Text = L"Ôóíêöèè àíàëèòèêè";
+			   this->cb4->Text = L"Ð¤ÑƒÐ½ÐºÑ†Ð¸Ð¸ Ð°Ð½Ð°Ð»Ð¸Ñ‚Ð¸ÐºÐ¸";
 			   //
 			   // NextButton
 			   //
@@ -146,16 +152,16 @@ namespace LW23App {
 			   this->NextButton->MinimumSize = System::Drawing::Size(180, 46);
 			   this->NextButton->Name = L"NextButton";
 			   this->NextButton->TabIndex = 7;
-			   this->NextButton->Text = L"Äàëåå";
+			   this->NextButton->Text = L"Ð”Ð°Ð»ÐµÐµ";
 			   this->NextButton->UseVisualStyleBackColor = true;
 			   this->NextButton->Click += gcnew System::EventHandler(this, &Q5Form::NextButton_Click);
 			   //
 			   // Q5Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(940, 620);
+			   this->ClientSize = System::Drawing::Size(940, 520);
 			   this->Controls->Add(this->NextButton);
 			   this->Controls->Add(this->cb4);
 			   this->Controls->Add(this->cb3);
@@ -168,25 +174,21 @@ namespace LW23App {
 			   this->Controls->Add(this->QuestionLabel);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->AutoScroll = true;
+			   this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			   this->MaximizeBox = false;
 			   this->Name = L"Q5Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Âîïðîñ 5";
+			   this->Text = L"Ð’Ð¾Ð¿Ñ€Ð¾Ñ 5";
 			   this->ResumeLayout(false);
 			   this->PerformLayout();
 		   }
 #pragma endregion
 
-	private: System::Void Q5Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void NextButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (TestHandler::Vopros5(this->rb1, this->rb2, this->cb1, this->cb2, this->cb3, this->cb4)) {
-			Q6Form^ next = gcnew Q6Form();
-			next->Owner = this->Owner;
-			next->Show();
-			this->Hide();
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
 	}
 	};

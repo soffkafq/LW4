@@ -1,4 +1,6 @@
-#pragma once
+п»ї#pragma once
+
+#include "FormStyle.h"
 
 #include "LW1.h"
 #include "LW2.h"
@@ -19,14 +21,23 @@ namespace LW23App {
 		ProgramMainMenu(void)
 		{
 			InitializeComponent();
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->MSTUStankin, 14.0F);
+			FormStyle::Note(this->Kafedra);
+			FormStyle::Heading(this->LaboratoryWorkTitle, 18.0F);
+			FormStyle::Note(this->StudentNameTitle);
+			FormStyle::Note(this->TeacherNameTitle);
+			FormStyle::StyleButton(this->LW1Button, true);
+			FormStyle::StyleButton(this->LW2Button, true);
+			FormStyle::StyleButton(this->LW3Button, true);
 			//
-			//TODO: добавьте код конструктора
+			//TODO: РґРѕР±Р°РІСЊС‚Рµ РєРѕРґ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР°
 			//
 		}
 
 	protected:
 		/// <summary>
-		/// Освободить все используемые ресурсы.
+		/// РћСЃРІРѕР±РѕРґРёС‚СЊ РІСЃРµ РёСЃРїРѕР»СЊР·СѓРµРјС‹Рµ СЂРµСЃСѓСЂСЃС‹.
 		/// </summary>
 		~ProgramMainMenu()
 		{
@@ -53,14 +64,14 @@ namespace LW23App {
 
 	private:
 		/// <summary>
-		/// Обязательная переменная конструктора.
+		/// РћР±СЏР·Р°С‚РµР»СЊРЅР°СЏ РїРµСЂРµРјРµРЅРЅР°СЏ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР°.
 		/// </summary>
 		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Требуемый метод для поддержки конструктора — не изменяйте 
-		/// содержимое этого метода с помощью редактора кода.
+		/// РўСЂРµР±СѓРµРјС‹Р№ РјРµС‚РѕРґ РґР»СЏ РїРѕРґРґРµСЂР¶РєРё РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР° вЂ” РЅРµ РёР·РјРµРЅСЏР№С‚Рµ
+		/// СЃРѕРґРµСЂР¶РёРјРѕРµ СЌС‚РѕРіРѕ РјРµС‚РѕРґР° СЃ РїРѕРјРѕС‰СЊСЋ СЂРµРґР°РєС‚РѕСЂР° РєРѕРґР°.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -140,8 +151,8 @@ namespace LW23App {
 			this->MSTUStankin->Name = L"MSTUStankin";
 			this->MSTUStankin->Size = System::Drawing::Size(1157, 66);
 			this->MSTUStankin->TabIndex = 1;
-			this->MSTUStankin->Text = L"ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ \r\nВЫСШЕГО ОБРАЗ"
-				L"ОВАНИЯ «МГТУ \"СТАНКИН\"»";
+			this->MSTUStankin->Text = L"Р¤Р•Р”Р•Р РђР›Р¬РќРћР• Р“РћРЎРЈР”РђР РЎРўР’Р•РќРќРћР• РђР’РўРћРќРћРњРќРћР• РћР‘Р РђР—РћР’РђРўР•Р›Р¬РќРћР• РЈР§Р Р•Р–Р”Р•РќРР• \r\nР’Р«РЎРЁР•Р“Рћ РћР‘Р РђР—"
+				L"РћР’РђРќРРЇ В«РњР“РўРЈ \"РЎРўРђРќРљРРќ\"В»";
 			this->MSTUStankin->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			// 
 			// Kafedra
@@ -152,7 +163,7 @@ namespace LW23App {
 			this->Kafedra->Name = L"Kafedra";
 			this->Kafedra->Size = System::Drawing::Size(1157, 20);
 			this->Kafedra->TabIndex = 2;
-			this->Kafedra->Text = L"Кафедра «Информационные технологии и вычислительные системы»";
+			this->Kafedra->Text = L"РљР°С„РµРґСЂР° В«РРЅС„РѕСЂРјР°С†РёРѕРЅРЅС‹Рµ С‚РµС…РЅРѕР»РѕРіРёРё Рё РІС‹С‡РёСЃР»РёС‚РµР»СЊРЅС‹Рµ СЃРёСЃС‚РµРјС‹В»";
 			this->Kafedra->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			this->Kafedra->Click += gcnew System::EventHandler(this, &ProgramMainMenu::Kafedra_Click);
 			// 
@@ -167,7 +178,7 @@ namespace LW23App {
 			this->LaboratoryWorkTitle->Name = L"LaboratoryWorkTitle";
 			this->LaboratoryWorkTitle->Size = System::Drawing::Size(1163, 130);
 			this->LaboratoryWorkTitle->TabIndex = 2;
-			this->LaboratoryWorkTitle->Text = L"Лабораторные работы по дисциплине\r\n«Программирование на языке высокого уровня»";
+			this->LaboratoryWorkTitle->Text = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅС‹Рµ СЂР°Р±РѕС‚С‹ РїРѕ РґРёСЃС†РёРїР»РёРЅРµ\r\nВ«РџСЂРѕРіСЂР°РјРјРёСЂРѕРІР°РЅРёРµ РЅР° СЏР·С‹РєРµ РІС‹СЃРѕРєРѕРіРѕ СѓСЂРѕРІРЅСЏВ»";
 			this->LaboratoryWorkTitle->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			// 
 			// StudentAndCheckerNamesContainer
@@ -197,7 +208,7 @@ namespace LW23App {
 			this->StudentNameTitle->Name = L"StudentNameTitle";
 			this->StudentNameTitle->Size = System::Drawing::Size(660, 33);
 			this->StudentNameTitle->TabIndex = 0;
-			this->StudentNameTitle->Text = L"Выполнил: студент группы ИДБ-25-16 Кузнецова С.В.";
+			this->StudentNameTitle->Text = L"Р’С‹РїРѕР»РЅРёР»: СЃС‚СѓРґРµРЅС‚ РіСЂСѓРїРїС‹ РР”Р‘-25-16 РљСѓР·РЅРµС†РѕРІР° РЎ.Р’.";
 			this->StudentNameTitle->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			this->StudentNameTitle->Click += gcnew System::EventHandler(this, &ProgramMainMenu::StudentNameTitle_Click);
 			// 
@@ -209,7 +220,7 @@ namespace LW23App {
 			this->TeacherNameTitle->Name = L"TeacherNameTitle";
 			this->TeacherNameTitle->Size = System::Drawing::Size(588, 33);
 			this->TeacherNameTitle->TabIndex = 1;
-			this->TeacherNameTitle->Text = L"Проверил: доцент кафедры ИТиВС Гуриков С.Р.";
+			this->TeacherNameTitle->Text = L"РџСЂРѕРІРµСЂРёР»: РґРѕС†РµРЅС‚ РєР°С„РµРґСЂС‹ РРўРёР’РЎ Р“СѓСЂРёРєРѕРІ РЎ.Р .";
 			this->TeacherNameTitle->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			// 
 			// ButtonsContainer
@@ -238,8 +249,8 @@ namespace LW23App {
 			// 
 			// LW2Button
 			// 
-			this->LW2Button->AccessibleDescription = L"Лабораторная работа № 2 \"Реализация класса-наследника на основе ранее созданного "
-				L"класса\"";
+			this->LW2Button->AccessibleDescription = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° в„– 2 \"Р РµР°Р»РёР·Р°С†РёСЏ РєР»Р°СЃСЃР°-РЅР°СЃР»РµРґРЅРёРєР° РЅР° РѕСЃРЅРѕРІРµ СЂР°РЅРµРµ СЃРѕР·РґР°РЅРЅРѕРіРѕ "
+				L"РєР»Р°СЃСЃР°\"";
 			this->LW2Button->AutoSize = true;
 			this->LW2Button->AutoSizeMode = System::Windows::Forms::AutoSizeMode::GrowAndShrink;
 			this->LW2Button->DialogResult = System::Windows::Forms::DialogResult::OK;
@@ -249,13 +260,13 @@ namespace LW23App {
 			this->LW2Button->Name = L"LW2Button";
 			this->LW2Button->Size = System::Drawing::Size(320, 76);
 			this->LW2Button->TabIndex = 2;
-			this->LW2Button->Text = L"Лабораторная\r\nработа № 2";
+			this->LW2Button->Text = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ\r\nСЂР°Р±РѕС‚Р° в„– 2";
 			this->LW2Button->UseVisualStyleBackColor = true;
 			this->LW2Button->Click += gcnew System::EventHandler(this, &ProgramMainMenu::LW2Button_Click);
 			// 
 			// LW3Button
 			// 
-			this->LW3Button->AccessibleDescription = L"Лабораторная работа № 3 \"Разработка тестовой программы\"";
+			this->LW3Button->AccessibleDescription = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° в„– 3 \"Р Р°Р·СЂР°Р±РѕС‚РєР° С‚РµСЃС‚РѕРІРѕР№ РїСЂРѕРіСЂР°РјРјС‹\"";
 			this->LW3Button->AutoSize = true;
 			this->LW3Button->AutoSizeMode = System::Windows::Forms::AutoSizeMode::GrowAndShrink;
 			this->LW3Button->DialogResult = System::Windows::Forms::DialogResult::OK;
@@ -265,14 +276,14 @@ namespace LW23App {
 			this->LW3Button->Name = L"LW3Button";
 			this->LW3Button->Size = System::Drawing::Size(319, 76);
 			this->LW3Button->TabIndex = 3;
-			this->LW3Button->Text = L"Лабораторная\r\nработа № 3";
+			this->LW3Button->Text = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅС‹Рµ\r\nСЂР°Р±РѕС‚С‹ в„– 3 Рё 4";
 			this->LW3Button->UseVisualStyleBackColor = true;
 			this->LW3Button->Click += gcnew System::EventHandler(this, &ProgramMainMenu::LW3Button_Click);
 			// 
 			// ExitButton
 			// 
-			this->ExitButton->AccessibleDescription = L"Выход из программы";
-			this->ExitButton->AccessibleName = L"Выход из программы";
+			this->ExitButton->AccessibleDescription = L"Р’С‹С…РѕРґ РёР· РїСЂРѕРіСЂР°РјРјС‹";
+			this->ExitButton->AccessibleName = L"Р’С‹С…РѕРґ РёР· РїСЂРѕРіСЂР°РјРјС‹";
 			this->ExitButton->AutoSize = true;
 			this->ExitButton->AutoSizeMode = System::Windows::Forms::AutoSizeMode::GrowAndShrink;
 			this->ExitButton->Dock = System::Windows::Forms::DockStyle::Fill;
@@ -281,13 +292,13 @@ namespace LW23App {
 			this->ExitButton->Name = L"ExitButton";
 			this->ExitButton->Size = System::Drawing::Size(186, 76);
 			this->ExitButton->TabIndex = 0;
-			this->ExitButton->Text = L"Выход";
+			this->ExitButton->Text = L"Р’С‹С…РѕРґ";
 			this->ExitButton->UseVisualStyleBackColor = true;
 			this->ExitButton->Click += gcnew System::EventHandler(this, &ProgramMainMenu::button1_Click);
 			// 
 			// LW1Button
 			// 
-			this->LW1Button->AccessibleDescription = L"Лабораторная работа № 1 \"Реализация задачи обработки";
+			this->LW1Button->AccessibleDescription = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° в„– 1 \"Р РµР°Р»РёР·Р°С†РёСЏ Р·Р°РґР°С‡Рё РѕР±СЂР°Р±РѕС‚РєРё";
 			this->LW1Button->AutoSize = true;
 			this->LW1Button->AutoSizeMode = System::Windows::Forms::AutoSizeMode::GrowAndShrink;
 			this->LW1Button->DialogResult = System::Windows::Forms::DialogResult::OK;
@@ -297,14 +308,14 @@ namespace LW23App {
 			this->LW1Button->Name = L"LW1Button";
 			this->LW1Button->Size = System::Drawing::Size(314, 76);
 			this->LW1Button->TabIndex = 1;
-			this->LW1Button->Text = L"Лабораторная\r\nработа № 1";
+			this->LW1Button->Text = L"Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ\r\nСЂР°Р±РѕС‚Р° в„– 1";
 			this->LW1Button->UseVisualStyleBackColor = true;
 			this->LW1Button->Click += gcnew System::EventHandler(this, &ProgramMainMenu::LW1Button_Click);
 			// 
 			// ProgramMainMenu
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			this->AutoScroll = true;
 			this->ClientSize = System::Drawing::Size(1126, 583);
 			this->Controls->Add(this->BaseContainer);
@@ -314,7 +325,7 @@ namespace LW23App {
 			this->MinimumSize = System::Drawing::Size(820, 400);
 			this->Name = L"ProgramMainMenu";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			this->Text = L"Главное меню";
+			this->Text = L"Р“Р»Р°РІРЅРѕРµ РјРµРЅСЋ";
 			this->BaseContainer->ResumeLayout(false);
 			this->BaseContainer->PerformLayout();
 			this->FacilityNamingsContainer->ResumeLayout(false);
@@ -328,30 +339,29 @@ namespace LW23App {
 
 		}
 #pragma endregion
-		// Обработчик кнопки Выход
+		// РћР±СЂР°Р±РѕС‚С‡РёРє РєРЅРѕРїРєРё Р’С‹С…РѕРґ
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 		Application::Exit();
 	}
-		   // Обработчик кнопки перехода к Лабораторной работе № 1
+		   // РћР±СЂР°Р±РѕС‚С‡РёРє РєРЅРѕРїРєРё РїРµСЂРµС…РѕРґР° Рє Р›Р°Р±РѕСЂР°С‚РѕСЂРЅРѕР№ СЂР°Р±РѕС‚Рµ в„– 1
 	private: System::Void LW1Button_Click(System::Object^ sender, System::EventArgs^ e) {
-		LW1Form^ f = gcnew LW1Form();
-		f->Owner = this;
-		f->Show();
-		this->Hide();
+		ShowLab(gcnew LW1Form());
 	}
-		   // Обработчик кнопки перехода к Лабораторной работе № 2
+		   // РћР±СЂР°Р±РѕС‚С‡РёРє РєРЅРѕРїРєРё РїРµСЂРµС…РѕРґР° Рє Р›Р°Р±РѕСЂР°С‚РѕСЂРЅРѕР№ СЂР°Р±РѕС‚Рµ в„– 2
 	private: System::Void LW2Button_Click(System::Object^ sender, System::EventArgs^ e) {
-		LW2Form^ f = gcnew LW2Form();
-		f->Owner = this;
-		f->Show();
-		this->Hide();
+		ShowLab(gcnew LW2Form());
 	}
-		   // Обработчик кнопки перехода к Лабораторной работе № 3
+		   // РћР±СЂР°Р±РѕС‚С‡РёРє РєРЅРѕРїРєРё РїРµСЂРµС…РѕРґР° Рє Р›Р°Р±РѕСЂР°С‚РѕСЂРЅРѕР№ СЂР°Р±РѕС‚Рµ в„– 3
 	private: System::Void LW3Button_Click(System::Object^ sender, System::EventArgs^ e) {
-		LW3Form^ f = gcnew LW3Form();
-		f->Owner = this;
-		f->Show();
-		this->Hide();
+		ShowLab(gcnew LW3Form());
+	}
+	private: void ShowLab(Form^ form) {
+		try {
+			form->ShowDialog(this);
+		}
+		finally {
+			delete form;
+		}
 	}
 	private: System::Void StudentNameTitle_Click(System::Object^ sender, System::EventArgs^ e) {
 	}

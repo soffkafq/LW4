@@ -1,6 +1,6 @@
-#pragma once
+ï»¿#pragma once
 
-#include "Q3Form.h"
+#include "FormStyle.h"
 
 using namespace LW3_DLL;
 
@@ -19,7 +19,11 @@ namespace LW23App {
 		Q2Form(void)
 		{
 			InitializeComponent();
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &Q2Form::Q2Form_FormClosed);
+			FormStyle::Apply(this);
+			FormStyle::Heading(this->QuestionLabel, 14.5F);
+			FormStyle::StyleButton(this->NextButton, true);
+			this->AcceptButton = this->NextButton;
+
 		}
 
 	protected:
@@ -57,7 +61,7 @@ namespace LW23App {
 			   this->QuestionLabel->MaximumSize = System::Drawing::Size(880, 0);
 			   this->QuestionLabel->Name = L"QuestionLabel";
 			   this->QuestionLabel->TabIndex = 0;
-			   this->QuestionLabel->Text = L"Âîïðîñ 2. Êåì è â êàêîì ãîäó áûë âïåðâûå ââåä¸í òåðìèí Data mining?";
+			   this->QuestionLabel->Text = L"Ð’Ð¾Ð¿Ñ€Ð¾Ñ 2. ÐšÐµÐ¼ Ð¸ Ð² ÐºÐ°ÐºÐ¾Ð¼ Ð³Ð¾Ð´Ñƒ Ð±Ñ‹Ð» Ð²Ð¿ÐµÑ€Ð²Ñ‹Ðµ Ð²Ð²ÐµÐ´Ñ‘Ð½ Ñ‚ÐµÑ€Ð¼Ð¸Ð½ Data mining?";
 			   //
 			   // rb1
 			   //
@@ -66,7 +70,7 @@ namespace LW23App {
 			   this->rb1->MaximumSize = System::Drawing::Size(850, 0);
 			   this->rb1->Name = L"rb1";
 			   this->rb1->TabIndex = 1;
-			   this->rb1->Text = L"Íàòàíîì Ìàðöåì â 2012 ãîäó";
+			   this->rb1->Text = L"ÐÐ°Ñ‚Ð°Ð½Ð¾Ð¼ ÐœÐ°Ñ€Ñ†ÐµÐ¼ Ð² 2012 Ð³Ð¾Ð´Ñƒ";
 			   //
 			   // rb2
 			   //
@@ -75,7 +79,7 @@ namespace LW23App {
 			   this->rb2->MaximumSize = System::Drawing::Size(850, 0);
 			   this->rb2->Name = L"rb2";
 			   this->rb2->TabIndex = 2;
-			   this->rb2->Text = L"Äæåôôîì Õàó â 2006 ãîäó";
+			   this->rb2->Text = L"Ð”Ð¶ÐµÑ„Ñ„Ð¾Ð¼ Ð¥Ð°Ñƒ Ð² 2006 Ð³Ð¾Ð´Ñƒ";
 			   //
 			   // rb3
 			   //
@@ -84,7 +88,7 @@ namespace LW23App {
 			   this->rb3->MaximumSize = System::Drawing::Size(850, 0);
 			   this->rb3->Name = L"rb3";
 			   this->rb3->TabIndex = 3;
-			   this->rb3->Text = L"Ãðèãîðèåì Ïÿòåöêèì-Øàïèðî â 1989 ãîäó";
+			   this->rb3->Text = L"Ð“Ñ€Ð¸Ð³Ð¾Ñ€Ð¸ÐµÐ¼ ÐŸÑÑ‚ÐµÑ†ÐºÐ¸Ð¼-Ð¨Ð°Ð¿Ð¸Ñ€Ð¾ Ð² 1989 Ð³Ð¾Ð´Ñƒ";
 			   //
 			   // rb4
 			   //
@@ -93,7 +97,7 @@ namespace LW23App {
 			   this->rb4->MaximumSize = System::Drawing::Size(850, 0);
 			   this->rb4->Name = L"rb4";
 			   this->rb4->TabIndex = 4;
-			   this->rb4->Text = L"Äæååì Êðåïñîì â 2014 ãîäó";
+			   this->rb4->Text = L"Ð”Ð¶ÐµÐµÐ¼ ÐšÑ€ÐµÐ¿ÑÐ¾Ð¼ Ð² 2014 Ð³Ð¾Ð´Ñƒ";
 			   //
 			   // NextButton
 			   //
@@ -102,16 +106,16 @@ namespace LW23App {
 			   this->NextButton->MinimumSize = System::Drawing::Size(180, 46);
 			   this->NextButton->Name = L"NextButton";
 			   this->NextButton->TabIndex = 5;
-			   this->NextButton->Text = L"Äàëåå";
+			   this->NextButton->Text = L"Ð”Ð°Ð»ÐµÐµ";
 			   this->NextButton->UseVisualStyleBackColor = true;
 			   this->NextButton->Click += gcnew System::EventHandler(this, &Q2Form::NextButton_Click);
 			   //
 			   // Q2Form
 			   //
-			   this->AutoScaleDimensions = System::Drawing::SizeF(15, 33);
-			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
+			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Dpi;
 			   this->AutoScroll = true;
-			   this->ClientSize = System::Drawing::Size(940, 620);
+			   this->ClientSize = System::Drawing::Size(940, 400);
 			   this->Controls->Add(this->NextButton);
 			   this->Controls->Add(this->rb4);
 			   this->Controls->Add(this->rb3);
@@ -120,25 +124,21 @@ namespace LW23App {
 			   this->Controls->Add(this->QuestionLabel);
 			   this->Font = (gcnew System::Drawing::Font(L"Times New Roman", 13.8F, System::Drawing::FontStyle::Regular,
 				   System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			   this->MinimumSize = System::Drawing::Size(850, 600);
+			   this->AutoScroll = true;
+			   this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			   this->MaximizeBox = false;
 			   this->Name = L"Q2Form";
 			   this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			   this->Text = L"Âîïðîñ 2";
+			   this->Text = L"Ð’Ð¾Ð¿Ñ€Ð¾Ñ 2";
 			   this->ResumeLayout(false);
 			   this->PerformLayout();
 		   }
 #pragma endregion
 
-	private: System::Void Q2Form_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-		Application::Exit();
-	}
 
 	private: System::Void NextButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (TestHandler::Vopros2(this->rb1, this->rb2, this->rb3, this->rb4)) {
-			Q3Form^ next = gcnew Q3Form();
-			next->Owner = this->Owner;
-			next->Show();
-			this->Hide();
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
 	}
 	};
